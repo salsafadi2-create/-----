@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Swaply Ultra - منصة التبادل الذكية</title>
+
+    <!-- 🔥 الروابط الأساسية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <script type="module" src="js/api.js"></script>
+
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --dark: #0A0A1F;
+            --darker: #050510;
+            --light: #FFFFFF;
+            --gray: #8A8AA3;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #36D1DC 100%);
+            --gradient-2: linear-gradient(135deg, #FF6584 0%, #FFD166 100%);
+            --gradient-3: linear-gradient(135deg, #7B2CBF 0%, #9D4EDD 100%);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ========== CUSTOM SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 10px;
+            border: 3px solid var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-2);
+        }
+
+        /* ========== PARTICLE BACKGROUND ========== */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            filter: blur(40px);
+            opacity: 0.1;
+            animation: floatParticle 20s infinite linear;
+        }
+
+        /* ========== GLASS MORPHISM MIXIN ========== */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 31, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 5%;
+            background: rgba(10, 10, 31, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .navbar-nav .nav-link {
+            white-space: nowrap !important;
+            /* يمنع الكلمات من النزول لسطر جديد */
+            display: inline-flex;
+            /* يحافظ على الأيقونات والنصوص بجانب بعضها */
+            align-items: center;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            min-height: 100vh;
+            padding: 150px 5% 100px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(108, 99, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(54, 209, 220, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: slideInLeft 1s ease;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: badgePulse 2s infinite;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--light), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--glass);
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: slideInRight 1s ease;
+        }
+
+        .floating-items {
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+
+        .floating-item {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.3);
+            animation: floatItem 6s ease-in-out infinite;
+        }
+
+        .floating-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-item:nth-child(1) {
+            top: 0;
+            left: 0;
+            animation-delay: 0s;
+        }
+
+        .floating-item:nth-child(2) {
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            animation-delay: 2s;
+        }
+
+        .floating-item:nth-child(3) {
+            bottom: 0;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        /* ========== FEATURES SECTION ========== */
+        .features {
+            padding: 100px 5%;
+            background: var(--dark);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--gradient-3);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 2.5rem;
+            background: var(--glass);
+            border-radius: var(--radius-xl);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(108, 99, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .feature-description {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        a.text-decoration-none,
+        a.text-decoration-none:hover {
+            text-decoration: none !important;
+            /* إزالة السطر */
+            color: inherit !important;
+            /* الحفاظ على لون الخط الأصلي */
+        }
+
+        /* ========== HOW IT WORKS ========== */
+        .how-it-works {
+            padding: 100px 5%;
+            background: var(--darker);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 3px;
+            background: var(--gradient);
+            z-index: 1;
+        }
+
+        .step-card {
+            flex: 1;
+            max-width: 300px;
+            padding: 2.5rem;
+            background: var(--glass);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .step-number::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials {
+            padding: 100px 5%;
+            background: var(--dark);
+        }
+
+        .testimonial-slider {
+            max-width: 1200px;
+            margin: 4rem auto 0;
+        }
+
+        .testimonial-card {
+            padding: 3rem;
+            background: var(--glass);
+            border-radius: var(--radius-xl);
+            margin: 0 1rem;
+        }
+
+        .testimonial-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .testimonial-content::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+            top: -20px;
+            right: -10px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .author-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta {
+            padding: 100px 5%;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .cta-description {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--primary);
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-cta-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--darker);
+            padding: 80px 5% 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-right: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: var(--glass);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes floatParticle {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(100px, -100px);
+            }
+
+            50% {
+                transform: translate(-50px, 100px);
+            }
+
+            75% {
+                transform: translate(-100px, -50px);
+            }
+        }
+
+        @keyframes logoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes badgePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes floatItem {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            33% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+
+            66% {
+                transform: translateY(10px) rotate(-5deg);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        /* ميديا كويري مخصصة للجوال (أقل من 992px) */
+@media (max-width: 991.98px) {
+
+    /* 1. الهيدر والهمبرجر */
+    .navbar-collapse {
+        background: #0f0c29; /* لون متناسق مع تصميمك */
+        padding: 20px;
+        text-align: center;
+        border-radius: 0 0 15px 15px;
+    }
+
+    /* إدخال أزرار "ابدأ الآن" و "إنشاء حساب" داخل القائمة */
+    .navbar-nav {
+        gap: 15px; /* مسافة بين الروابط */
+    }
+
+    .navbar-nav .btn {
+        width: 100%; /* الأزرار تأخذ العرض كامل داخل القائمة */
+        margin: 5px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* 2. قسم الهيرو (Hero Section) */
+    .hero-section {
+        flex-direction: column; /* ترتيب عمودي */
+        text-align: center;
+        padding: 40px 15px;
+    }
+
+    .hero-content {
+        width: 100% !important;
+        order: 1; /* النص أولاً */
+    }
+
+    .hero-title {
+        font-size: 1.8rem !important; /* تصغير العنوان */
+        line-height: 1.3;
+    }
+
+    /* الصور المتحركة تأتي تحت الفقرة */
+    .hero-image-container {
+        width: 100% !important;
+        order: 2; /* الصور ثانياً */
+        margin-top: 30px;
+    }
+
+    /* 3. ترتيب الأزرار (ابدأ مجاناً + أيقونة الفيديو) */
+    .hero-buttons {
+        order: 3; /* الأزرار ثالثاً */
+        display: flex;
+        flex-direction: row; /* بجانب بعضهم */
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 25px;
+        width: 100%;
+    }
+
+    .btn-start-now {
+        flex: 2; /* زر ابدأ يأخذ مساحة أكبر */
+        padding: 12px;
+    }
+
+    /* تحويل زر شاهد العرض لأيقونة فيديو */
+    .btn-watch-video {
+        flex: 0.5;
+        padding: 12px;
+        border-radius: 50%; /* شكل دائري */
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .btn-watch-video span {
+        display: none; /* إخفاء كلمة "شاهد العرض" */
+    }
+
+    .btn-watch-video::before {
+        content: "\f04b"; /* أيقونة Play من FontAwesome */
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        font-size: 1.2rem;
+    }
+
+    /* 4. تقييمات المستخدمين */
+    .testimonial-card {
+        transform: scale(0.9); /* تصغير الحجم */
+        margin: 10px auto;
+        width: 95% !important;
+    }
+
+    /* 5. منع السكرول العرضي الفظيع */
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+}
+
+        /* ========== UTILITY CLASSES ========== */
+        .text-gradient {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== LOADING ANIMATION ========== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+
+        .loader-spinner {
+            width: 100%;
+            height: 100%;
+            border: 5px solid transparent;
+            border-top: 5px solid var(--primary);
+            border-right: 5px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🌟 شاشة التحميل -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- 🌌 خلفية الجسيمات -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- 🎯 الشريط العلوي -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-exchange-alt"></i>
+            </div>
+            <span class="logo-text">Swaply Ultra</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#home" class="nav-link">الرئيسية</a>
+            <a href="#features" class="nav-link">المميزات</a>
+            <a href="#how-it-works" class="nav-link">كيف يعمل</a>
+            <a href="#testimonials" class="nav-link">آراء العملاء</a>
+            <a href="login.html" class="nav-link">تسجيل الدخول</a>
+
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="window.location.href='register.html'">
+                <i class="fas fa-user-plus"></i>
+                إنشاء حساب
+            </button>
+            <button class="btn btn-primary" onclick="window.location.href='app.html'">
+                <i class="fas fa-play"></i> ابدأ الآن
+            </button>
+        </div>
+    </nav>
+
+    <!-- 🎪 قسم البطل -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">
+                    <i class="fas fa-bolt"></i>
+                    منصة التبادل الذكية الأولى
+                </span>
+
+                <h1 class="hero-title">
+                    حوّل أغراضك غير المستخدمة
+                    <br>
+                    إلى <span class="text-gradient">فرص ذهبية</span>
+                </h1>
+
+                <p class="hero-description">
+                    Swaply Ultra هي منصة التبادل الذكية التي تجمع بين التكنولوجيا المتقدمة
+                    والمجتمع النشط لتحويل الأغراض غير المستخدمة إلى قيمة حقيقية.
+                    انضم إلى آلاف المستخدمين الذين وجدوا ما يحتاجونه بما يملكونه.
+                </p>
+
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="window.location.href='signup.html'">
+                        <i class="fas fa-play"></i>
+                        ابدأ مجاناً
+                    </button>
+                    <button class="btn btn-secondary" id="watchDemo">
+                        <i class="fas fa-video"></i>
+                        شاهد العرض التوضيحي
+                    </button>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="10000">0</div>
+                        <div class="stat-label">مستخدم نشط</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="25000">0</div>
+                        <div class="stat-label">تبادل ناجح</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-count="95">0</div>
+                        <div class="stat-label">رضى العملاء</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="floating-items">
+                    <div class="floating-item glass-card">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="كاميرا">
+                    </div>
+                    <div class="floating-item glass-card">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="سماعات">
+                    </div>
+                    <div class="floating-item glass-card">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="حذاء رياضي">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✨ قسم المميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge">
+                    <i class="fas fa-star"></i>
+                    لماذا Swaply Ultra؟
+                </span>
+                <h2 class="section-title">مميزات تجعلنا الأفضل</h2>
+                <p class="section-description">
+                    نقدم مجموعة من المميزات المتقدمة التي تجعل عملية التبادل
+                    سهلة، آمنة، وممتعة للجميع
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">تبادل فوري</h3>
+                    <p class="feature-description">
+                        نظام تبادل ذكي وسريع يجد لك أفضل المطابقات في ثوانٍ معدودة
+                    </p>
+                </div>
+
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">أمان متكامل</h3>
+                    <p class="feature-description">
+                        نظام أمان متعدد الطبقات لحماية بياناتك ومعاملاتك التبادلية
+                    </p>
+                </div>
+
+                <a href="preferences.html" class="text-decoration-none">
+                    <div class="feature-card glass-card animate-on-scroll">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="feature-title"> بحث ومقترحات ذكية</h3>
+                        <p class="feature-description">
+                            نظام ذكي يقترح عليك أفضل فرص التبادل بناءً على نشاطك وفئاتك المفضلة.
+                        </p>
+                    </div>
+                </a>
+
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="feature-title">دردشة مباشرة</h3>
+                    <p class="feature-description">
+                        نظام دردشة مباشرة ومتقدم للتفاوض والاتفاق على شروط التبادل
+                    </p>
+                </div>
+
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="feature-title">تتبع جغرافي</h3>
+                    <p class="feature-description">
+                        نظام تتبع جغرافي ذكي للعثور على أقرب الفرص التبادلية لك
+                    </p>
+                </div>
+
+                <div class="feature-card glass-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">إحصائيات ذكية</h3>
+                    <p class="feature-description">
+                        لوحة تحكم متقدمة مع إحصائيات مفصلة عن أدائك في المنصة
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🔄 قسم كيفية العمل -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge">
+                    <i class="fas fa-cogs"></i>
+                    سهولة الاستخدام
+                </span>
+                <h2 class="section-title">كيف تعمل المنصة؟</h2>
+                <p class="section-description">
+                    ثلاث خطوات بسيطة تفصلك عن أول تبادل ناجح
+                </p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-card glass-card animate-on-scroll">
+                    <div class="step-number">1</div>
+                    <h3>أنشئ حسابك</h3>
+                    <p>سجل في المنصة خلال دقيقة واحدة وأضف معلوماتك الأساسية</p>
+                </div>
+
+                <div class="step-card glass-card animate-on-scroll">
+                    <div class="step-number">2</div>
+                    <h3>أضف أغراضك</h3>
+                    <p>قم برفع صور لأغراضك مع وصف مفصل لقيمتها وحالتها</p>
+                </div>
+
+                <div class="step-card glass-card animate-on-scroll">
+                    <div class="step-number">3</div>
+                    <h3>ابدأ التبادل</h3>
+                    <p>تصفح الأغراض المتاحة واطلب التبادل مع الأعضاء الآخرين</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 💬 قسم آراء العملاء -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge">
+                    <i class="fas fa-heart"></i>
+                    ثقة العملاء
+                </span>
+                <h2 class="section-title">ماذا يقول مستخدمونا؟</h2>
+                <p class="section-description">
+                    انضم إلى آلاف المستخدمين السعداء الذين وجدوا قيمة حقيقية في منصتنا
+                </p>
+            </div>
+
+            <div class="testimonial-slider animate-on-scroll">
+                <div class="swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="testimonial-card glass-card">
+                                <div class="testimonial-content">
+                                    لقد استخدمت العديد من منصات التبادل، لكن Swaply Ultra
+                                    تجربة مختلفة تماماً. النظام الذكي واجهة سهلة الاستخدام
+                                    جعلت عملية التبادل ممتعة وآمنة.
+                                </div>
+                                <div class="testimonial-author">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="أحمد محمد"
+                                        class="author-avatar">
+                                    <div class="author-info">
+                                        <h4>أحمد محمد</h4>
+                                        <p>مصمم جرافيك - ٢٤ تبادل ناجح</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="testimonial-card glass-card">
+                                <div class="testimonial-content">
+                                    من خلال Swaply Ultra تمكنت من تبديل كتبي القديمة
+                                    بأغراض مفيدة لمنزلي. النظام الجغرافي الذكي ساعدني
+                                    في إيجاد أشخاص قريبين مني.
+                                </div>
+                                <div class="testimonial-author">
+                                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="سارة أحمد"
+                                        class="author-avatar">
+                                    <div class="author-info">
+                                        <h4>سارة أحمد</h4>
+                                        <p>طالبة جامعية - ١٥ تبادل ناجح</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🚀 قسم الحث على الإجراء -->
+    <section class="cta" id="cta">
+        <div class="cta-content">
+            <h2 class="cta-title animate-on-scroll">
+                جاهز لبدء رحلة التبادل الذكية؟
+            </h2>
+            <p class="cta-description animate-on-scroll">
+                انضم الآن إلى مجتمع Swaply Ultra وابدأ في تحويل أغراضك
+                غير المستخدمة إلى فرص قيمة
+            </p>
+            <div class="cta-buttons animate-on-scroll">
+                <button class="btn btn-cta" onclick="window.location.href='signup.html'">
+                    <i class="fas fa-rocket"></i>
+                    ابدأ مجاناً الآن
+                </button>
+                <button class="btn btn-cta-outline" onclick="window.location.href='#contact'">
+                    <i class="fas fa-question-circle"></i>
+                    تواصل معنا
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📄 الفوتر -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Swaply Ultra</h3>
+                    <p>منصة التبادل الذكية الأولى في الوطن العربي،
+                        نسعى لجعل عملية التبادل أسهل وأكثر أماناً للجميع.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#how-it-works">كيف يعمل</a></li>
+                        <li><a href="#testimonials">آراء العملاء</a></li>
+                        <li><a href="login.html">تسجيل الدخول</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>الدعم</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">الدعم الفني</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>الاتصال</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@swaply.com</li>
+                        <li><i class="fas fa-phone"></i> +970 595963591</li>
+                        <li><i class="fas fa-map-marker-alt"></i> فلسطين - غزة</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="current-year">2026</span> Swaply Ultra. جميع الحقوق محفوظة.</p>
+                <p>تم التصميم والبرمجة بكثير من ❤️ للوطن</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 📁 Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function () {
+            // إخفاء شاشة التحميل
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 500);
+            }, 1500);
+
+            // إنشاء الجسيمات
+            createParticles();
+
+            // تهيئة Swiper
+            const swiper = new Swiper('.swiper', {
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+            });
+
+            // تأثيرات التمرير
+            setupScrollEffects();
+
+            // تأثيرات الأرقام
+            animateNumbers();
+
+            // تأثيرات القائمة
+            setupNavbar();
+
+            // مؤثرات التفاعل
+            setupInteractions();
+        });
+
+        // ========== PARTICLE SYSTEM ==========
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 15;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                // أحجام وألوان عشوائية
+                const size = Math.random() * 200 + 100;
+                const color = i % 3 === 0 ? '--primary' : i % 3 === 1 ? '--secondary' : '--accent';
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = `var(${color})`;
+                particle.style.opacity = `${Math.random() * 0.1 + 0.05}`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+
+                container.appendChild(particle);
+            }
+        }
+
+        // ========== SCROLL EFFECTS ==========
+        function setupScrollEffects() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+
+                        // تفعيل عداد الأرقام
+                        if (entry.target.classList.contains('stat-number')) {
+                            const number = entry.target;
+                            const target = parseInt(number.getAttribute('data-count'));
+                            animateCounter(number, target);
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            });
+
+            // مراقبة جميع العناصر
+            document.querySelectorAll('.animate-on-scroll, .stat-number').forEach(el => {
+                observer.observe(el);
+            });
+
+            // تأثير النافبار عند التمرير
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // تأثير البارالاكس
+                const scrolled = window.pageYOffset;
+                document.querySelectorAll('.floating-item').forEach((item, index) => {
+                    const speed = 0.5 + (index * 0.1);
+                    item.style.transform = `translateY(${scrolled * speed * 0.1}px)`;
+                });
+            });
+        }
+
+        // ========== ANIMATE NUMBERS ==========
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const duration = 2000;
+            const stepTime = duration / 100;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, stepTime);
+        }
+
+        function animateNumbers() {
+            const statsSection = document.querySelector('.hero-stats');
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    document.querySelectorAll('.stat-number').forEach(number => {
+                        const target = parseInt(number.getAttribute('data-count'));
+                        animateCounter(number, target);
+                    });
+                    observer.unobserve(statsSection);
+                }
+            });
+
+            observer.observe(statsSection);
+        }
+
+        // ========== NAVBAR EFFECTS ==========
+        function setupNavbar() {
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    link.style.transform = 'translateY(-2px)';
+                });
+
+                link.addEventListener('mouseleave', () => {
+                    link.style.transform = 'translateY(0)';
+                });
+            });
+
+            // التنقل السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // ========== INTERACTIONS ==========
+        function setupInteractions() {
+            // زر مشاهدة العرض التوضيحي
+            document.getElementById('watchDemo').addEventListener('click', () => {
+                // هنا يمكن إضافة نافذة العرض التوضيحي
+                alert('🎬 جاري تحضير العرض التوضيحي...');
+            });
+
+            // تأثيرات الأزرار
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    btn.style.transform = 'translateY(-3px)';
+                });
+
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translateY(0)';
+                });
+
+                // تأثير النقر
+                btn.addEventListener('click', function () {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+
+            // تأثيرات الكروت
+            document.querySelectorAll('.feature-card, .step-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // تأثيرات الإدخال
+            document.querySelectorAll('input, textarea, select').forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.parentElement.style.transform = 'scale(1.02)';
+                });
+
+                input.addEventListener('blur', () => {
+                    input.parentElement.style.transform = 'scale(1)';
+                });
+            });
+        }
+
+        // ========== CONSOLE GREETING ==========
+        console.log(`
+        ╔══════════════════════════════════════════════════════════════╗
+        ║                                                              ║
+        ║   🚀 SWAPLY ULTRA - Landing Page Loaded!                    ║
+        ║   ✨ Advanced Particle System Activated                       ║
+        ║   🎨 Glass Morphism Design Ready                             ║
+        ║   ⚡ All Animations Initialized                              ║
+        ║                                                              ║
+        ║   📊 System Status: READY                                    ║
+        ║   🎯 Target: Impress The Doctor!                             ║
+        ║   💪 Mission: Make Him Say "WOW"                             ║
+        ║                                                              ║
+        ╚══════════════════════════════════════════════════════════════╝
+        `);
+
+
+        // قائمة الهمبرجر
+        const menu = document.querySelector('#mobile-menu');
+        const menuLinks = document.querySelector('.nav-links');
+
+        menu.addEventListener('click', function () {
+            menuLinks.classList.toggle('active');
+        });
+
+
+
+        // الفوتر
+        // تحديث السنة تلقائياً مع التأكد من عدم وجود أخطاء
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearSpan = document.getElementById('current-year');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+        });
+
+
+    </script>
+
+</body>
+
+</html>

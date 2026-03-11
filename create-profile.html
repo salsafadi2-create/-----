@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👤 إكمال البروفايل | Swaply Ultra</title>
+    
+    <!-- 🔥 الروابط الأساسية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script  type="module" src="js/api.js"></script>
+    
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --dark: #0A0A1F;
+            --darker: #050510;
+            --light: #FFFFFF;
+            --gray: #8A8AA3;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #36D1DC 100%);
+            --gradient-2: linear-gradient(135deg, #FF6584 0%, #FFD166 100%);
+            --gradient-3: linear-gradient(135deg, #7B2CBF 0%, #9D4EDD 100%);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ========== GEOMETRIC BACKGROUND ========== */
+        .profile-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-element {
+            position: absolute;
+            background: var(--gradient);
+            opacity: 0.05;
+            filter: blur(40px);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 20s infinite ease-in-out;
+        }
+
+        .element-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .element-2 {
+            width: 250px;
+            height: 250px;
+            bottom: 10%;
+            left: 10%;
+            background: var(--gradient-2);
+            animation-delay: 10s;
+        }
+
+        /* ========== MAIN CONTAINER ========== */
+        .profile-container {
+            width: 100%;
+            max-width: 1000px;
+            animation: slideUp 0.6s ease;
+        }
+
+        /* ========== HEADER ========== */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 0.8rem;
+            color: var(--light);
+            position: relative;
+            display: inline-block;
+        }
+
+        .header-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .header-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* ========== PROGRESS SECTION ========== */
+        .profile-progress {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-text h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-text p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .progress-percentage {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ========== MAIN CARD ========== */
+        .profile-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient);
+        }
+
+        /* ========== FORM SECTIONS ========== */
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-section:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--light);
+        }
+
+        .section-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ========== FORM STYLES ========== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .form-label .required {
+            color: var(--secondary);
+            margin-right: 0.3rem;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--light);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+            padding: 1rem;
+            line-height: 1.6;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .form-input:focus + .input-icon,
+        .form-select:focus + .input-icon {
+            color: var(--primary);
+        }
+
+        .form-hint {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
+
+        /* ========== AVATAR UPLOAD ========== */
+        .avatar-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .avatar-preview {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 30px rgba(108, 99, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .avatar-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .avatar-container:hover .avatar-overlay {
+            opacity: 1;
+        }
+
+        .avatar-container:hover .avatar-preview {
+            transform: scale(1.05);
+        }
+
+        .avatar-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* ========== INTERESTS GRID ========== */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .interest-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .interest-item:hover {
+            background: rgba(108, 99, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .interest-item.selected {
+            background: rgba(108, 99, 255, 0.2);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .interest-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .interest-name {
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        /* ========== SOCIAL LINKS ========== */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-input {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .social-input:focus-within .social-icon {
+            color: var(--primary);
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        /* ========== PREFERENCES ========== */
+        .preferences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .preference-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .preference-card:hover {
+            background: rgba(108, 99, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .preference-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .preference-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-2);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .preference-title {
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .preference-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .preference-option {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+        }
+
+        .option-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .option-radio.selected {
+            border-color: var(--primary);
+        }
+
+        .option-radio.selected::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--gradient);
+            border-radius: 50%;
+        }
+
+        /* ========== BUTTONS ========== */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-disabled:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ========== PREVIEW SECTION ========== */
+        .preview-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .preview-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .preview-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .preview-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .preview-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .preview-info {
+            flex: 1;
+        }
+
+        .preview-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .preview-bio {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .preview-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .preview-tag {
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ========== BACK LINK ========== */
+        .back-link {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-link a:hover {
+            color: var(--primary);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes morph {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.4);
+            }
+            50% { 
+                box-shadow: 0 0 0 10px rgba(108, 99, 255, 0);
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .profile-container {
+                max-width: 800px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .profile-card {
+                padding: 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .preview-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            
+            .interests-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-title {
+                font-size: 1.8rem;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .preferences-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========== UTILITY CLASSES ========== */
+        .hidden {
+            display: none !important;
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🎨 خلفية هندسية -->
+    <div class="profile-bg">
+        <div class="bg-element element-1"></div>
+        <div class="bg-element element-2"></div>
+    </div>
+
+    <!-- 🎪 الحاوية الرئيسية -->
+    <div class="profile-container">
+        <!-- 🏆 الهيدر -->
+        <div class="profile-header">
+            <a href="index.html" class="header-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <span class="logo-text">Swaply Ultra</span>
+            </a>
+            
+            <h1 class="header-title">
+                <i class="fas fa-user-edit"></i>
+                أكمل بروفايلك الشخصي
+            </h1>
+            <p class="header-subtitle">
+                أضف لمستك الشخصية! البروفايل المكامل يزيد من فرص التبادل الناجح بنسبة 300%
+            </p>
+        </div>
+
+        <!-- 📊 شريط التقدم -->
+        <div class="profile-progress">
+            <div class="progress-header">
+                <div class="progress-text">
+                    <h3>تقدم إكمال البروفايل</h3>
+                    <p>أكمل جميع الأقسام لتحصل على بروفايل مثالي</p>
+                </div>
+                <div class="progress-percentage" id="progressPercentage">25%</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+            </div>
+            <div class="progress-stats">
+                <span>الأقسام المكتملة: <span id="completedSections">1</span>/8</span>
+                <span>النقاط المكتسبة: <span id="earnedPoints">250</span>/1000</span>
+            </div>
+        </div>
+
+        <!-- 📝 البطاقة الرئيسية -->
+        <div class="profile-card">
+            <form id="profileForm">
+                <!-- 👤 المعلومات الأساسية -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div>
+                            <h2 class="section-title">المعلومات الأساسية</h2>
+                            <p class="section-description">المعلومات الشخصية التي تظهر في بروفايلك</p>
+                        </div>
+                    </div>
+                    
+                    <!-- صورة البروفايل -->
+                    <div class="avatar-section">
+                        <div class="avatar-container">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde" 
+                                 alt="صورة البروفايل" 
+                                 class="avatar-preview"
+                                 id="avatarPreview">
+                            <div class="avatar-overlay" onclick="document.getElementById('avatarInput').click()">
+                                <i class="fas fa-camera fa-2x"></i>
+                                <span style="margin-top: 0.5rem; font-size: 0.9rem;">تغيير الصورة</span>
+                            </div>
+                        </div>
+                        <input type="file" 
+                               id="avatarInput" 
+                               accept="image/*"
+                               class="hidden">
+                        <div class="avatar-actions">
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('avatarInput').click()">
+                                <i class="fas fa-upload"></i>
+                                رفع صورة
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="removeAvatar()">
+                                <i class="fas fa-trash"></i>
+                                إزالة
+                            </button>
+                        </div>
+                        <div class="form-hint">
+                            المقاس الموصى به: 500×500 بكسل • الحد الأقصى: 5MB
+                        </div>
+                    </div>
+                    
+                    <!-- المعلومات الشخصية -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="required">*</span>
+                                الاسم الكامل
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="text" 
+                                       id="fullName" 
+                                       class="form-input" 
+                                       placeholder="أحمد محمد"
+                                       required>
+                                <span class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="required">*</span>
+                                اسم المستخدم
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="text" 
+                                       id="username" 
+                                       class="form-input" 
+                                       placeholder="ahmed_mohammed"
+                                       required>
+                                <span class="input-icon">
+                                    <i class="fas fa-at"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            نبذة عنك
+                        </label>
+                        <textarea id="bio" 
+                                  class="form-textarea" 
+                                  placeholder="أخبرنا عن نفسك، اهتماماتك، وخبراتك..."
+                                  maxlength="500"
+                                  rows="4"></textarea>
+                        <div class="form-hint">
+                            اكتب وصفاً مختصراً وجذاباً عن نفسك (500 حرف كحد أقصى)
+                            <span id="bioCharCount" style="float: left;">0/500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🎯 الاهتمامات -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <h2 class="section-title">اهتماماتك</h2>
+                            <p class="section-description">اختر اهتماماتك لنساعدك في العثور على تبادلات مناسبة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="interests-grid" id="interestsGrid">
+                        <!-- سيتم ملؤها بالجافاسكريبت -->
+                    </div>
+                    <div class="form-hint">
+                        اختر ما لا يقل عن 3 اهتمامات لتحصل على توصيات أفضل
+                    </div>
+                </div>
+
+                <!-- 🌍 وسائل التواصل -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div>
+                            <h2 class="section-title">وسائل التواصل</h2>
+                            <p class="section-description">أضف حساباتك لتعزيز تواصلك مع المجتمع</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-grid">
+                        <div class="form-group">
+                            <div class="social-input">
+                                <div class="social-icon">
+                                    <i class="fab fa-twitter"></i>
+                                </div>
+                                <input type="text" 
+                                       id="twitter" 
+                                       class="form-input" 
+                                       placeholder="اسم المستخدم في تويتر">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="social-input">
+                                <div class="social-icon">
+                                    <i class="fab fa-instagram"></i>
+                                </div>
+                                <input type="text" 
+                                       id="instagram" 
+                                       class="form-input" 
+                                       placeholder="اسم المستخدم في انستجرام">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="social-input">
+                                <div class="social-icon">
+                                    <i class="fab fa-facebook"></i>
+                                </div>
+                                <input type="text" 
+                                       id="facebook" 
+                                       class="form-input" 
+                                       placeholder="رابط الفيسبوك">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="social-input">
+                                <div class="social-icon">
+                                    <i class="fab fa-linkedin"></i>
+                                </div>
+                                <input type="text" 
+                                       id="linkedin" 
+                                       class="form-input" 
+                                       placeholder="رابط لينكد إن">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ⚙️ التفضيلات -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <div>
+                            <h2 class="section-title">تفضيلات التبادل</h2>
+                            <p class="section-description">حدد كيفية وأسلوب التبادل المفضل لديك</p>
+                        </div>
+                    </div>
+                    
+                    <div class="preferences-grid">
+                        <!-- منطقة التبادل -->
+                        <div class="preference-card">
+                            <div class="preference-header">
+                                <div class="preference-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="preference-title">منطقة التبادل</div>
+                            </div>
+                            <div class="preference-options">
+                                <div class="preference-option" onclick="selectPreference('location', 'sameCity')">
+                                    <div class="option-radio" id="locationSameCity"></div>
+                                    <span>نفس المدينة فقط</span>
+                                </div>
+                                <div class="preference-option" onclick="selectPreference('location', 'nearby')">
+                                    <div class="option-radio" id="locationNearby"></div>
+                                    <span>المدن القريبة</span>
+                                </div>
+                                <div class="preference-option" onclick="selectPreference('location', 'anywhere')">
+                                    <div class="option-radio" id="locationAnywhere"></div>
+                                    <span>أي مكان</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- طريقة التسليم -->
+                        <div class="preference-card">
+                            <div class="preference-header">
+                                <div class="preference-icon">
+                                    <i class="fas fa-shipping-fast"></i>
+                                </div>
+                                <div class="preference-title">طريقة التسليم</div>
+                            </div>
+                            <div class="preference-options">
+                                <div class="preference-option" onclick="selectPreference('delivery', 'meetup')">
+                                    <div class="option-radio" id="deliveryMeetup"></div>
+                                    <span>مقابلة شخصية</span>
+                                </div>
+                                <div class="preference-option" onclick="selectPreference('delivery', 'courier')">
+                                    <div class="option-radio" id="deliveryCourier"></div>
+                                    <span>خدمة التوصيل</span>
+                                </div>
+                                <div class="preference-option" onclick="selectPreference('delivery', 'pickup')">
+                                    <div class="option-radio" id="deliveryPickup"></div>
+                                    <span>نقطة تجميع</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- تفضيلات القيمة -->
+                        <div class="preference-card">
+                            <div class="preference-header">
+                                <div class="preference-icon">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <div class="preference-title">تفضيلات القيمة</div>
+                            </div>
+                            <div class="preference-options">
+                                <div class="preference-option" onclick="selectPreference('value', 'exact')">
+                                    <div class="option-radio" id="valueExact"></div>
+                                    <span>القيمة المتساوية تماماً</span>
+                                </div>
+                                <div class="preference-option" onclick="selectPreference('value', 'flexible')">
+                                    <div class="option-radio" id="valueFlexible"></div>
+                                    <span>مرن ±20%</span>
+                                </div>
+                                <div class="preference-option" onclick="selectPreference('value', 'any')">
+                                    <div class="option-radio" id="valueAny"></div>
+                                    <span>أي قيمة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 👁️ معاينة البروفايل -->
+                <div class="preview-section">
+                    <div class="preview-header">
+                        <i class="fas fa-eye" style="color: var(--accent);"></i>
+                        <h3 class="preview-title">معاينة بروفايلك</h3>
+                    </div>
+                    <div class="preview-content">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde" 
+                             alt="صورة البروفايل" 
+                             class="preview-avatar"
+                             id="previewAvatar">
+                        <div class="preview-info">
+                            <h4 class="preview-name" id="previewName">أحمد محمد</h4>
+                            <p class="preview-bio" id="previewBio">نبذة عنك ستظهر هنا...</p>
+                            <div class="preview-tags" id="previewTags">
+                                <span class="preview-tag">مستخدم جديد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🎛️ أزرار الإجراء -->
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="saveAsDraft()">
+                        <i class="fas fa-save"></i>
+                        حفظ كمسودة
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-check-circle"></i>
+                        حفظ البروفايل
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 🔙 رابط العودة -->
+        <div class="back-link">
+            <a href="app.html">
+                <i class="fas fa-arrow-right"></i>
+                تخطي الآن والعودة للوحة التحكم
+            </a>
+        </div>
+    </div>
+
+    <!-- 📁 JavaScript -->
+    <script>
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // تهيئة الاهتمامات
+            initializeInterests();
+            
+            // إعداد النموذج
+            setupForm();
+            
+            // إعداد معاينة الوقت الحقيقي
+            setupRealTimePreview();
+            
+            // إعداد تحميل الصور
+            setupAvatarUpload();
+            
+            // تحديث شريط التقدم
+            updateProgress();
+            
+            console.log('👤 صفحة إكمال البروفايل - جاهزة للاستخدام!');
+        });
+
+        // ========== INTERESTS ==========
+        const interestsList = [
+            { id: 1, name: 'إلكترونيات', icon: 'fa-laptop', color: '#6C63FF' },
+            { id: 2, name: 'كتب وقراءة', icon: 'fa-book', color: '#FF6584' },
+            { id: 3, name: 'رياضة', icon: 'fa-futbol', color: '#36D1DC' },
+            { id: 4, name: 'فنون', icon: 'fa-palette', color: '#4CAF50' },
+            { id: 5, name: 'موسيقى', icon: 'fa-music', color: '#FF9800' },
+            { id: 6, name: 'أزياء', icon: 'fa-tshirt', color: '#9C27B0' },
+            { id: 7, name: 'سفر', icon: 'fa-plane', color: '#00BCD4' },
+            { id: 8, name: 'طبخ', icon: 'fa-utensils', color: '#FF5722' },
+            { id: 9, name: 'برمجة', icon: 'fa-code', color: '#3F51B5' },
+            { id: 10, name: 'تصوير', icon: 'fa-camera', color: '#795548' },
+            { id: 11, name: 'ألعاب', icon: 'fa-gamepad', color: '#E91E63' },
+            { id: 12, name: 'سيارات', icon: 'fa-car', color: '#607D8B' }
+        ];
+
+        let selectedInterests = [];
+
+        function initializeInterests() {
+            const interestsGrid = document.getElementById('interestsGrid');
+            interestsGrid.innerHTML = '';
+            
+            interestsList.forEach(interest => {
+                const interestElement = document.createElement('div');
+                interestElement.className = 'interest-item';
+                interestElement.dataset.id = interest.id;
+                
+                interestElement.innerHTML = `
+                    <div class="interest-icon" style="background: ${interest.color}">
+                        <i class="fas ${interest.icon}"></i>
+                    </div>
+                    <div class="interest-name">${interest.name}</div>
+                `;
+                
+                interestElement.addEventListener('click', function() {
+                    toggleInterest(interest.id);
+                });
+                
+                interestsGrid.appendChild(interestElement);
+            });
+        }
+
+        function toggleInterest(interestId) {
+            const interestElement = document.querySelector(`[data-id="${interestId}"]`);
+            const index = selectedInterests.indexOf(interestId);
+            
+            if (index === -1) {
+                // إضافة الاهتمام
+                selectedInterests.push(interestId);
+                interestElement.classList.add('selected');
+            } else {
+                // إزالة الاهتمام
+                selectedInterests.splice(index, 1);
+                interestElement.classList.remove('selected');
+            }
+            
+            // تحديث المعاينة
+            updatePreviewTags();
+            
+            // تحديث التقدم
+            updateProgress();
+            
+            // تأثير النقر
+            interestElement.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                interestElement.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // ========== FORM SETUP ==========
+        function setupForm() {
+            const form = document.getElementById('profileForm');
+            const bioInput = document.getElementById('bio');
+            const fullNameInput = document.getElementById('fullName');
+            
+            // تحديث عداد الحروف
+            bioInput.addEventListener('input', function() {
+                const charCount = this.value.length;
+                document.getElementById('bioCharCount').textContent = `${charCount}/500`;
+                updatePreview();
+            });
+            
+            // تحديث الاسم
+            fullNameInput.addEventListener('input', updatePreview);
+            
+            // إرسال النموذج
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProfile();
+            });
+            
+            // تحديث المعاينة عند أي تغيير
+            form.addEventListener('input', function() {
+                updatePreview();
+                updateProgress();
+            });
+        }
+
+        // ========== AVATAR UPLOAD ==========
+        function setupAvatarUpload() {
+            const avatarInput = document.getElementById('avatarInput');
+            const avatarPreview = document.getElementById('avatarPreview');
+            const previewAvatar = document.getElementById('previewAvatar');
+            
+            avatarInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    handleAvatarUpload(file);
+                }
+            });
+            
+            // السحب والإفلات
+            const avatarContainer = document.querySelector('.avatar-container');
+            
+            avatarContainer.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.style.border = '3px dashed var(--primary)';
+            });
+            
+            avatarContainer.addEventListener('dragleave', function() {
+                this.style.border = 'none';
+            });
+            
+            avatarContainer.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.style.border = 'none';
+                
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    handleAvatarUpload(file);
+                }
+            });
+        }
+
+        function handleAvatarUpload(file) {
+            // التحقق من حجم الملف (5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showMessage('حجم الصورة يجب أن يكون أقل من 5MB', 'error');
+                return;
+            }
+            
+            // عرض المعاينة
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const avatarPreview = document.getElementById('avatarPreview');
+                const previewAvatar = document.getElementById('previewAvatar');
+                
+                avatarPreview.src = e.target.result;
+                previewAvatar.src = e.target.result;
+                
+                // إضافة تأثير
+                avatarPreview.style.animation = 'none';
+                previewAvatar.style.animation = 'none';
+                setTimeout(() => {
+                    avatarPreview.style.animation = 'pulse 0.5s ease';
+                    previewAvatar.style.animation = 'pulse 0.5s ease';
+                }, 10);
+                
+                // تحديث التقدم
+                updateProgress();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeAvatar() {
+            const defaultImage = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde';
+            
+            document.getElementById('avatarPreview').src = defaultImage;
+            document.getElementById('previewAvatar').src = defaultImage;
+            document.getElementById('avatarInput').value = '';
+            
+            // تحديث التقدم
+            updateProgress();
+        }
+
+        // ========== PREFERENCES ==========
+        let preferences = {
+            location: '',
+            delivery: '',
+            value: ''
+        };
+
+        function selectPreference(type, value) {
+            preferences[type] = value;
+            
+            // تحديث الواجهة
+            document.querySelectorAll(`[id^="${type}"]`).forEach(radio => {
+                radio.classList.remove('selected');
+            });
+            
+            document.getElementById(`${type}${capitalizeFirstLetter(value)}`).classList.add('selected');
+            
+            // تحديث التقدم
+            updateProgress();
+        }
+
+        function capitalizeFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+
+        // ========== REAL-TIME PREVIEW ==========
+        function setupRealTimePreview() {
+            // تحديث المعاينة كلما تغيرت المدخلات
+            document.querySelectorAll('#profileForm input, #profileForm textarea').forEach(input => {
+                input.addEventListener('input', updatePreview);
+            });
+        }
+
+        function updatePreview() {
+            const name = document.getElementById('fullName').value || 'أحمد محمد';
+            const bio = document.getElementById('bio').value || 'نبذة عنك ستظهر هنا...';
+            
+            // تحديث العناصر
+            document.getElementById('previewName').textContent = name;
+            document.getElementById('previewBio').textContent = bio;
+        }
+
+        function updatePreviewTags() {
+            const tagsContainer = document.getElementById('previewTags');
+            tagsContainer.innerHTML = '';
+            
+            // إضافة اهتمامات مختارة
+            selectedInterests.forEach(interestId => {
+                const interest = interestsList.find(i => i.id === interestId);
+                if (interest) {
+                    const tag = document.createElement('span');
+                    tag.className = 'preview-tag';
+                    tag.textContent = interest.name;
+                    tagsContainer.appendChild(tag);
+                }
+            });
+            
+            // إضافة تاج "مستخدم جديد" إذا لم يكن هناك اهتمامات
+            if (selectedInterests.length === 0) {
+                const tag = document.createElement('span');
+                tag.className = 'preview-tag';
+                tag.textContent = 'مستخدم جديد';
+                tagsContainer.appendChild(tag);
+            }
+        }
+
+        // ========== PROGRESS TRACKING ==========
+        function updateProgress() {
+            let completedCount = 0;
+            let totalPoints = 0;
+            let earnedPoints = 0;
+            
+            // قاعدة البيانات - كل قسم له نقاط
+            const sections = [
+                { id: 'avatar', check: hasAvatar, points: 150 },
+                { id: 'fullName', check: hasFullName, points: 100 },
+                { id: 'username', check: hasUsername, points: 100 },
+                { id: 'bio', check: hasBio, points: 100 },
+                { id: 'interests', check: hasInterests, points: 200 },
+                { id: 'location', check: hasPreference('location'), points: 100 },
+                { id: 'delivery', check: hasPreference('delivery'), points: 100 },
+                { id: 'value', check: hasPreference('value'), points: 150 }
+            ];
+            
+            sections.forEach(section => {
+                const isCompleted = section.check();
+                if (isCompleted) {
+                    completedCount++;
+                    earnedPoints += section.points;
+                }
+                totalPoints += section.points;
+            });
+            
+            // حساب النسبة المئوية
+            const percentage = Math.round((completedCount / sections.length) * 100);
+            
+            // تحديث الواجهة
+            document.getElementById('completedSections').textContent = completedCount;
+            document.getElementById('earnedPoints').textContent = earnedPoints;
+            document.getElementById('progressPercentage').textContent = `${percentage}%`;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+            
+            // تحديث زر الإرسال
+            updateSubmitButton(completedCount);
+        }
+
+        function hasAvatar() {
+            const avatar = document.getElementById('avatarPreview');
+            return avatar.src.includes('unsplash') === false;
+        }
+
+        function hasFullName() {
+            return document.getElementById('fullName').value.trim().length > 0;
+        }
+
+        function hasUsername() {
+            return document.getElementById('username').value.trim().length > 0;
+        }
+
+        function hasBio() {
+            return document.getElementById('bio').value.trim().length > 0;
+        }
+
+        function hasInterests() {
+            return selectedInterests.length >= 3;
+        }
+
+        function hasPreference(type) {
+            return preferences[type] && preferences[type].length > 0;
+        }
+
+        // ========== SUBMIT BUTTON ==========
+        function updateSubmitButton(completedCount) {
+            const submitBtn = document.getElementById('submitBtn');
+            const minRequired = 4; // الحد الأدنى للإكمال
+            
+            if (completedCount >= minRequired) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('btn-disabled');
+                submitBtn.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    حفظ البروفايل (${completedCount}/8)
+                `;
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('btn-disabled');
+                submitBtn.innerHTML = `
+                    <i class="fas fa-lock"></i>
+                    أكمل ${minRequired - completedCount} أقسام على الأقل
+                `;
+            }
+        }
+
+        // ========== SAVE PROFILE ==========
+        function saveProfile() {
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // جمع بيانات البروفايل
+            const profileData = {
+                fullName: document.getElementById('fullName').value.trim(),
+                username: document.getElementById('username').value.trim(),
+                bio: document.getElementById('bio').value.trim(),
+                interests: selectedInterests.map(id => interestsList.find(i => i.id === id).name),
+                social: {
+                    twitter: document.getElementById('twitter').value.trim(),
+                    instagram: document.getElementById('instagram').value.trim(),
+                    facebook: document.getElementById('facebook').value.trim(),
+                    linkedin: document.getElementById('linkedin').value.trim()
+                },
+                preferences: preferences,
+                avatar: document.getElementById('avatarPreview').src,
+                completedAt: new Date().toISOString(),
+                status: 'active',
+                profileScore: document.getElementById('earnedPoints').textContent
+            };
+            
+            // التحقق من البيانات
+            if (!profileData.fullName || !profileData.username) {
+                showMessage('يرجى ملء الحقول المطلوبة', 'error');
+                return;
+            }
+            
+            // عرض التحميل
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري حفظ البروفايل...';
+            submitBtn.disabled = true;
+            
+            // محاكاة عملية الحفظ
+            setTimeout(() => {
+                // حفظ البيانات (في الواقع سيتم إرسالها للسيرفر عبر API)
+                const profiles = JSON.parse(localStorage.getItem('userProfiles') || '[]');
+                profiles.push(profileData);
+                localStorage.setItem('userProfiles', JSON.stringify(profiles));
+                
+                // حفظ بروفايل المستخدم الحالي
+                localStorage.setItem('currentProfile', JSON.stringify(profileData));
+                
+                // عرض نجاح العملية
+                showMessage('🎉 تم حفظ بروفايلك بنجاح!', 'success');
+                
+                // إضافة نقاط المكافأة
+                const points = parseInt(profileData.profileScore);
+                const currentPoints = parseInt(localStorage.getItem('userPoints') || '0');
+                localStorage.setItem('userPoints', (currentPoints + points).toString());
+                
+                // الانتقال للوحة التحكم بعد 1.5 ثانية
+                setTimeout(() => {
+                    window.location.href = 'app.html';
+                }, 1500);
+                
+            }, 2000);
+        }
+
+        function saveAsDraft() {
+            // جمع بيانات البروفايل
+            const profileData = {
+                fullName: document.getElementById('fullName').value.trim(),
+                username: document.getElementById('username').value.trim(),
+                bio: document.getElementById('bio').value.trim(),
+                interests: selectedInterests.map(id => interestsList.find(i => i.id === id).name),
+                social: {
+                    twitter: document.getElementById('twitter').value.trim(),
+                    instagram: document.getElementById('instagram').value.trim(),
+                    facebook: document.getElementById('facebook').value.trim(),
+                    linkedin: document.getElementById('linkedin').value.trim()
+                },
+                preferences: preferences,
+                avatar: document.getElementById('avatarPreview').src,
+                savedAt: new Date().toISOString(),
+                status: 'draft'
+            };
+            
+            // حفظ كمسودة
+            const drafts = JSON.parse(localStorage.getItem('profileDrafts') || '[]');
+            drafts.push(profileData);
+            localStorage.setItem('profileDrafts', JSON.stringify(drafts));
+            
+            showMessage('📄 تم حفظ البروفايل كمسودة', 'info');
+        }
+
+        // ========== MESSAGE SYSTEM ==========
+        function showMessage(message, type = 'info') {
+            const existingMessage = document.querySelector('.message-alert');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-alert ${type}`;
+            
+            const icon = type === 'success' ? '🎉' : type === 'error' ? '❌' : 'ℹ️';
+            messageDiv.innerHTML = `
+                <span>${icon} ${message}</span>
+                <button onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'rgba(76, 175, 80, 0.9)' : 
+                           type === 'error' ? 'rgba(244, 67, 54, 0.9)' : 'rgba(33, 150, 243, 0.9)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: var(--radius-md);
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            // إضافة أنيميشن
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // إزالة الرسالة بعد 5 ثواني
+            setTimeout(() => {
+                messageDiv.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    messageDiv.remove();
+                }, 300);
+            }, 5000);
+        }
+
+        // ========== KEYBOARD SHORTCUTS ==========
+        document.addEventListener('keydown', function(e) {
+            // Ctrl + S لحفظ المسودة
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                saveAsDraft();
+            }
+            
+            // Ctrl + Enter لحفظ البروفايل
+            if (e.ctrlKey && e.key === 'Enter') {
+                e.preventDefault();
+                saveProfile();
+            }
+            
+            // Escape للعودة
+            if (e.key === 'Escape') {
+                if (confirm('هل تريد العودة للوحة التحكم؟ سيتم فقدان البيانات غير المحفوظة.')) {
+                    window.location.href = 'app.html';
+                }
+            }
+        });
+
+        // ========== CONSOLE GREETING ==========
+        console.log(`
+        👤 صفحة إكمال البروفايل - Swaply Ultra
+        ✨ تصميم متقدم مع معاينة مباشرة
+        🎯 نظام تتبع التقدم والتقييم
+        ❤️ اختيار الاهتمامات بنظام الأوسمة
+        🌍 إضافة وسائل التواصل الاجتماعي
+        ⚙️ تحديد تفضيلات التبادل
+        📊 نظام نقاط وجوائز
+        💾 خيارات متعددة للحفظ (نشر/مسودة)
+        ⚡ اختصارات لوحة المفاتيح
+        `);
+    </script>
+    
+</body>
+</html>

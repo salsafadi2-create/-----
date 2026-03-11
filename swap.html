@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔄 طلب تبادل | Swaply Ultra</title>
+    
+    <!-- 🔥 الروابط الأساسية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script  type="module" src="js/api.js"></script>
+    
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --dark: #0A0A1F;
+            --darker: #050510;
+            --light: #FFFFFF;
+            --gray: #8A8AA3;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #36D1DC 100%);
+            --gradient-2: linear-gradient(135deg, #FF6584 0%, #FFD166 100%);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ========== SWAP BACKGROUND ========== */
+        .swap-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .swap-particle {
+            position: absolute;
+            background: var(--gradient);
+            border-radius: 50%;
+            filter: blur(20px);
+            opacity: 0.1;
+            animation: swapFloat 15s infinite linear;
+        }
+
+        /* ========== MAIN CONTAINER ========== */
+        .swap-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: slideUp 0.6s ease;
+        }
+
+        /* ========== HEADER ========== */
+        .swap-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header-content {
+            display: inline-block;
+            position: relative;
+        }
+
+        .swap-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+            position: relative;
+            display: inline-block;
+        }
+
+        .swap-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .swap-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+            line-height: 1.6;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: badgePulse 2s infinite;
+        }
+
+        /* ========== SWAP PROCESS ========== */
+        .swap-process {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .process-step.active .step-number {
+            background: var(--gradient);
+            border-color: var(--primary);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .step-label {
+            font-weight: 600;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .process-step.active .step-label {
+            color: var(--light);
+        }
+
+        .process-connector {
+            flex: 1;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .process-connector.active {
+            background: var(--gradient);
+        }
+
+        /* ========== SWAP AREA ========== */
+        .swap-area {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .swap-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient);
+        }
+
+        .swap-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .swap-content.active {
+            display: block;
+        }
+
+        /* ========== STEP 1: SELECT ITEMS ========== */
+        .items-selection {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .item-column {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .item-column:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .column-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .column-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 0.5rem;
+        }
+
+        .column-subtitle {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .item-select {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .item-select:hover {
+            background: rgba(108, 99, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .item-select.selected {
+            background: rgba(108, 99, 255, 0.2);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .item-value {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .swap-arrow {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2.5rem;
+            animation: arrowPulse 2s infinite;
+        }
+
+        /* ========== STEP 2: CONFIRM DETAILS ========== */
+        .swap-details {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .swap-summary {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-items {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md);
+        }
+
+        .item-owner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .owner-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .owner-name {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .value-comparison {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .value-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .value-row:last-child {
+            border-bottom: none;
+        }
+
+        .value-label {
+            color: var(--gray);
+        }
+
+        .value-amount {
+            font-weight: 600;
+        }
+
+        .value-difference {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .value-difference.positive {
+            color: var(--success);
+        }
+
+        .value-difference.negative {
+            color: var(--danger);
+        }
+
+        .value-difference.equal {
+            color: var(--gray);
+        }
+
+        /* ========== STEP 3: DELIVERY & TERMS ========== */
+        .delivery-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .delivery-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .delivery-option:hover {
+            background: rgba(108, 99, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .delivery-option.selected {
+            background: rgba(108, 99, 255, 0.2);
+            border-color: var(--primary);
+        }
+
+        .option-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .option-title {
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .option-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .terms-container {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .terms-content {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .checkbox.checked {
+            background: var(--gradient);
+            border-color: var(--primary);
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+        }
+
+        /* ========== STEP 4: CONFIRMATION ========== */
+        .confirmation-section {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .confirmation-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            margin: 0 auto 2rem;
+            animation: successPulse 2s infinite;
+        }
+
+        .confirmation-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .confirmation-message {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .swap-id {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin: 1rem 0;
+            display: inline-block;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .swap-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-width: 150px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-disabled:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ========== PROGRESS INDICATOR ========== */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .progress-dot.active {
+            background: var(--gradient);
+            transform: scale(1.2);
+        }
+
+        /* ========== CHAT WIDGET ========== */
+        .chat-widget {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 1000;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: chatPulse 2s infinite;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* ========== BACK LINK ========== */
+        .back-link {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-link a:hover {
+            color: var(--primary);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes swapFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, -50px) rotate(90deg); }
+            50% { transform: translate(-50px, 100px) rotate(180deg); }
+            75% { transform: translate(-100px, -50px) rotate(270deg); }
+        }
+
+        @keyframes arrowPulse {
+            0%, 100% { 
+                transform: scale(1) translateX(0);
+                opacity: 1;
+            }
+            50% { 
+                transform: scale(1.1) translateX(10px);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes chatPulse {
+            0%, 100% { 
+                box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.4);
+            }
+            70% { 
+                box-shadow: 0 0 0 10px rgba(108, 99, 255, 0);
+            }
+        }
+
+        @keyframes successPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .items-selection {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .swap-arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .swap-area {
+                padding: 1.5rem;
+            }
+            
+            .swap-title {
+                font-size: 2rem;
+            }
+            
+            .process-step {
+                flex: 1;
+            }
+            
+            .step-label {
+                font-size: 0.9rem;
+            }
+            
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .swap-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .swap-title {
+                font-size: 1.6rem;
+            }
+            
+            .item-column {
+                padding: 1rem;
+            }
+            
+            .swap-process {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .process-connector {
+                width: 2px;
+                height: 40px;
+            }
+        }
+
+        /* ========== UTILITY CLASSES ========== */
+        .hidden {
+            display: none !important;
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .text-gradient {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- 🌌 خلفية التبادل -->
+    <div class="swap-bg" id="swapBackground"></div>
+
+    <!-- 🎪 حاوية التبادل -->
+    <div class="swap-container">
+        <!-- 🏆 الهيدر -->
+        <div class="swap-header">
+            <div class="header-content">
+                <div class="header-badge">
+                    <i class="fas fa-bolt"></i>
+                    تبادل ذكي وسريع
+                </div>
+                <h1 class="swap-title">
+                    <i class="fas fa-exchange-alt"></i>
+                    طلب تبادل جديد
+                </h1>
+                <p class="swap-subtitle">
+                    ابدأ عملية تبادل آمنة وسهلة، اختر الأغراض المناسبة واتفق على الشروط
+                </p>
+            </div>
+        </div>
+
+        <!-- 📊 شريط التقدم -->
+        <div class="swap-process">
+            <div class="process-step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">اختيار الأغراض</div>
+            </div>
+            
+            <div class="process-connector" id="connector1"></div>
+            
+            <div class="process-step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">تأكيد التفاصيل</div>
+            </div>
+            
+            <div class="process-connector" id="connector2"></div>
+            
+            <div class="process-step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">التسليم والشروط</div>
+            </div>
+            
+            <div class="process-connector" id="connector3"></div>
+            
+            <div class="process-step" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-label">التأكيد النهائي</div>
+            </div>
+        </div>
+
+        <!-- 🎪 منطقة التبادل -->
+        <div class="swap-area">
+            <!-- الخطوة 1: اختيار الأغراض -->
+            <div class="swap-content active" id="step1">
+                <div class="items-selection">
+                    <!-- أغراضي -->
+                    <div class="item-column">
+                        <div class="column-header">
+                            <h3 class="column-title">أغراضي المتاحة</h3>
+                            <p class="column-subtitle">اختر الغرض الذي تريد التبادل به</p>
+                        </div>
+                        
+                        <div class="items-grid" id="myItemsGrid">
+                            <!-- سيتم ملؤها بالجافاسكريبت -->
+                        </div>
+                        
+                        <div class="item-stats" style="margin-top: auto; font-size: 0.9rem; color: var(--gray);">
+                            <i class="fas fa-info-circle"></i>
+                            <span>يجب أن يكون الغرض في حالة "متاح" للتبادل</span>
+                        </div>
+                    </div>
+                    
+                    <!-- سهم التبادل -->
+                    <div class="swap-arrow">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    
+                    <!-- أغراض الطرف الآخر -->
+                    <div class="item-column">
+                        <div class="column-header">
+                            <h3 class="column-title">أغراض المستخدم</h3>
+                            <p class="column-subtitle">اختر الغرض الذي تريد الحصول عليه</p>
+                        </div>
+                        
+                        <div class="items-grid" id="theirItemsGrid">
+                            <!-- سيتم ملؤها بالجافاسكريبت -->
+                        </div>
+                        
+                        <div class="search-box" style="margin-top: 1rem;">
+                            <div class="input-with-icon" style="position: relative;">
+                                <input type="text" 
+                                       id="searchItems" 
+                                       placeholder="ابحث عن أغراض..."
+                                       style="
+                                            width: 100%;
+                                            padding: 0.8rem 1rem 0.8rem 3rem;
+                                            background: rgba(255, 255, 255, 0.05);
+                                            border: 1px solid rgba(255, 255, 255, 0.1);
+                                            border-radius: var(--radius-md);
+                                            color: var(--light);
+                                            font-family: inherit;
+                                       ">
+                                <span style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--gray);">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخطوة 2: تأكيد التفاصيل -->
+            <div class="swap-content" id="step2">
+                <div class="swap-details">
+                    <div class="swap-summary">
+                        <h3 class="column-title" style="text-align: center; margin-bottom: 2rem;">
+                            <i class="fas fa-clipboard-check"></i>
+                            ملخص التبادل
+                        </h3>
+                        
+                        <div class="summary-items">
+                            <div class="summary-item" id="mySelectedItem">
+                                <img class="item-image" 
+                                     src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" 
+                                     alt="الغرض المختار"
+                                     style="width: 120px; height: 120px;">
+                                <h4 class="item-name">كاميرا DSLR متقدمة</h4>
+                                <div class="item-value">3,500 ₪</div>
+                                <div class="item-owner">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                                         alt="أحمد محمد" 
+                                         class="owner-avatar">
+                                    <span class="owner-name">أحمد محمد (أنت)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="swap-arrow">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            
+                            <div class="summary-item" id="theirSelectedItem">
+                                <img class="item-image" 
+                                     src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" 
+                                     alt="الغرض المختار"
+                                     style="width: 120px; height: 120px;">
+                                <h4 class="item-name">سماعات لاسلكية فاخرة</h4>
+                                <div class="item-value">1,200 ₪</div>
+                                <div class="item-owner">
+                                    <img src="https://randomuser.me/api/portraits/women/44.jpg" 
+                                         alt="سارة أحمد" 
+                                         class="owner-avatar">
+                                    <span class="owner-name">سارة أحمد</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="value-comparison">
+                            <h4 style="color: var(--light); margin-bottom: 1rem;">
+                                <i class="fas fa-balance-scale"></i>
+                                مقارنة القيمة
+                            </h4>
+                            
+                            <div class="value-row">
+                                <span class="value-label">قيمة غرضك:</span>
+                                <span class="value-amount">3,500 ₪</span>
+                            </div>
+                            
+                            <div class="value-row">
+                                <span class="value-label">قيمة الغرض المطلوب:</span>
+                                <span class="value-amount">1,200 ₪</span>
+                            </div>
+                            
+                            <div class="value-row">
+                                <span class="value-label">فرق القيمة:</span>
+                                <div class="value-difference negative">
+                                    <i class="fas fa-arrow-down"></i>
+                                    <span>2,300 ₪</span>
+                                </div>
+                            </div>
+                            
+                            <div class="value-row">
+                                <span class="value-label">مقترح من الذكاء الاصطناعي:</span>
+                                <div class="value-difference equal">
+                                    <i class="fas fa-robot"></i>
+                                    <span>اقترح دفع فرق القيمة أو إضافة غرض آخر</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-suggestion" style="
+                            background: rgba(108, 99, 255, 0.1);
+                            border-radius: var(--radius-md);
+                            padding: 1.5rem;
+                            border-right: 4px solid var(--primary);
+                        ">
+                            <h4 style="color: var(--light); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-robot"></i>
+                                اقتراح الذكاء الاصطناعي
+                            </h4>
+                            <p style="color: var(--gray); line-height: 1.6;">
+                                بناءً على تحليلنا، نقترح إضافة غرض بقيمة 2,300 ₪ أو دفع فرق القيمة نقداً.
+                                هذا سيضمن تبادلاً عادلاً للطرفين.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="additional-options">
+                        <h4 style="color: var(--light); margin-bottom: 1rem;">
+                            <i class="fas fa-plus-circle"></i>
+                            خيارات إضافية
+                        </h4>
+                        
+                        <div class="option-group" style="
+                            display: grid;
+                            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                            gap: 1rem;
+                        ">
+                            <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+                                <input type="checkbox" id="addCash" style="display: none;">
+                                <span class="checkbox"></span>
+                                <span>إضافة فرق القيمة نقداً</span>
+                            </label>
+                            
+                            <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+                                <input type="checkbox" id="addAnotherItem" style="display: none;">
+                                <span class="checkbox"></span>
+                                <span>إضافة غرض آخر للتبادل</span>
+                            </label>
+                            
+                            <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+                                <input type="checkbox" id="insurance" style="display: none;">
+                                <span class="checkbox"></span>
+                                <span>تأمين التبادل (مقابل 50 ₪)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخطوة 3: التسليم والشروط -->
+            <div class="swap-content" id="step3">
+                <div class="swap-details">
+                    <h3 class="column-title" style="text-align: center; margin-bottom: 2rem;">
+                        <i class="fas fa-shipping-fast"></i>
+                        خيارات التسليم والشروط
+                    </h3>
+                    
+                    <div class="delivery-options">
+                        <div class="delivery-option" data-delivery="meetup">
+                            <div class="option-header">
+                                <div class="option-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <div>
+                                    <div class="option-title">مقابلة شخصية</div>
+                                    <div class="option-description">لقاء آمن في مكان عام</div>
+                                </div>
+                            </div>
+                            <p class="option-description">
+                                اختر مكاناً عاماً وآمناً للقاء والتسليم المباشر.
+                                نقترح مراكز تسوق أو مقاهي مزدحمة.
+                            </p>
+                        </div>
+                        
+                        <div class="delivery-option" data-delivery="courier">
+                            <div class="option-header">
+                                <div class="option-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div>
+                                    <div class="option-title">خدمة التوصيل</div>
+                                    <div class="option-description">توصيل عبر شركة شحن</div>
+                                </div>
+                            </div>
+                            <p class="option-description">
+                                نتعامل مع شركات شحن موثوقة.
+                                التكلفة: 30-50 ₪ حسب الموقع.
+                                مدة التوصيل: 2-3 أيام عمل.
+                            </p>
+                        </div>
+                        
+                        <div class="delivery-option" data-delivery="pickup">
+                            <div class="option-header">
+                                <div class="option-icon">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                                <div>
+                                    <div class="option-title">نقطة تجميع</div>
+                                    <div class="option-description">تسليم في نقطة محددة</div>
+                                </div>
+                            </div>
+                            <p class="option-description">
+                                نقاط تجميع موزعة في أنحاء المدينة.
+                                يمكنك الاستلام في الوقت المناسب لك.
+                                مجاناً لجميع الأعضاء.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="location-selector" style="margin: 2rem 0;">
+                        <h4 style="color: var(--light); margin-bottom: 1rem;">
+                            <i class="fas fa-map-marker-alt"></i>
+                            تحديد موقع التسليم
+                        </h4>
+                        <div class="input-with-icon" style="position: relative;">
+                            <input type="text" 
+                                   id="deliveryLocation" 
+                                   placeholder="أدخل عنوان التسليم أو انقر على الخريطة..."
+                                   style="
+                                        width: 100%;
+                                        padding: 1rem 1rem 1rem 3rem;
+                                        background: rgba(255, 255, 255, 0.05);
+                                        border: 1px solid rgba(255, 255, 255, 0.1);
+                                        border-radius: var(--radius-md);
+                                        color: var(--light);
+                                        font-family: inherit;
+                                   ">
+                            <span style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--gray);">
+                                <i class="fas fa-map-pin"></i>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-container">
+                        <h4 style="color: var(--light); margin-bottom: 1rem;">
+                            <i class="fas fa-file-contract"></i>
+                            شروط وسياسات التبادل
+                        </h4>
+                        <div class="terms-content">
+                            <p>بموافقتك على هذه الشروط، فإنك توافق على:</p>
+                            <ul style="margin: 0.5rem 0 0.5rem 1.5rem;">
+                                <li>أن الأغراض المتبادلة في الحالة الموصوفة</li>
+                                <li>الالتزام بموعد وموقع التسليم المتفق عليه</li>
+                                <li>عدم التراجع بعد قبول الطرف الآخر للتبادل</li>
+                                <li>التعامل باحترام وصراحة مع الطرف الآخر</li>
+                                <li>الالتزام بسياسات التبادل المنصفة في المنصة</li>
+                            </ul>
+                            <p>في حالة النزاع، ستتدخل إدارة المنصة للتحكيم.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-checkbox" onclick="toggleTerms()">
+                        <div class="checkbox" id="termsCheckbox"></div>
+                        <span>أوافق على شروط وسياسات التبادل في منصة Swaply Ultra</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخطوة 4: التأكيد النهائي -->
+            <div class="swap-content" id="step4">
+                <div class="confirmation-section">
+                    <div class="confirmation-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    
+                    <h2 class="confirmation-title">
+                        تم إرسال طلب التبادل بنجاح! 🎉
+                    </h2>
+                    
+                    <p class="confirmation-message">
+                        تم إرسال طلب التبادل إلى <strong>سارة أحمد</strong>.
+                        ستصلك إشعار فور قبول الطلب.
+                        يمكنك تتبع حالة الطلب من لوحة التحكم.
+                    </p>
+                    
+                    <div class="swap-id">
+                        SWAP-#2024-00124
+                    </div>
+                    
+                    <div class="estimated-time" style="
+                        background: rgba(255, 255, 255, 0.05);
+                        border-radius: var(--radius-md);
+                        padding: 1rem;
+                        max-width: 400px;
+                        margin: 2rem auto;
+                    ">
+                        <div style="display: flex; align-items: center; gap: 1rem; justify-content: center;">
+                            <i class="fas fa-clock" style="color: var(--accent);"></i>
+                            <div>
+                                <div style="color: var(--light); font-weight: 600;">الوقت المتوقع للرد:</div>
+                                <div style="color: var(--gray);">24-48 ساعة</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="next-steps" style="
+                        background: rgba(108, 99, 255, 0.1);
+                        border-radius: var(--radius-md);
+                        padding: 1.5rem;
+                        max-width: 500px;
+                        margin: 2rem auto;
+                        border-right: 4px solid var(--primary);
+                    ">
+                        <h4 style="color: var(--light); margin-bottom: 1rem;">
+                            <i class="fas fa-list-check"></i>
+                            الخطوات التالية
+                        </h4>
+                        <ol style="color: var(--gray); line-height: 1.8; padding-right: 1rem;">
+                            <li>انتظر قبول الطرف الآخر للطلب</li>
+                            <li>تواصل مع الطرف الآخر عبر المحادثة</li>
+                            <li>اتفق على تفاصيل التسليم النهائية</li>
+                            <li>قم بتسليم واستلام الأغراض</li>
+                            <li>قيم التبادل لمساعدة الآخرين</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🎛️ التنقل -->
+        <div class="swap-navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousStep()">
+                <i class="fas fa-arrow-right"></i>
+                السابق
+            </button>
+            
+            <div class="progress-indicator" id="progressDots">
+                <div class="progress-dot active" data-step="1"></div>
+                <div class="progress-dot" data-step="2"></div>
+                <div class="progress-dot" data-step="3"></div>
+                <div class="progress-dot" data-step="4"></div>
+            </div>
+            
+            <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+                التالي
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+
+        <!-- 🔙 رابط العودة -->
+        <div class="back-link">
+            <a href="app.html">
+                <i class="fas fa-arrow-right"></i>
+                العودة للوحة التحكم
+            </a>
+        </div>
+    </div>
+
+    <!-- 💬 ويدجت الدردشة -->
+    <div class="chat-widget">
+        <div class="chat-toggle" onclick="toggleChat()">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+    </div>
+
+    <!-- 📁 JavaScript -->
+    <script>
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // إنشاء الجسيمات
+            createSwapParticles();
+            
+            // تهيئة الأغراض
+            initializeItems();
+            
+            // إعداد الخطوات
+            setupSteps();
+            
+            // إعداد خيارات التسليم
+            setupDeliveryOptions();
+            
+            // إعداد التحقق من الشروط
+            setupTerms();
+            
+            console.log('🔄 صفحة التبادل - جاهزة للاستخدام!');
+        });
+
+        // ========== PARTICLE SYSTEM ==========
+        function createSwapParticles() {
+            const container = document.getElementById('swapBackground');
+            const particleCount = 12;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'swap-particle';
+                
+                const size = Math.random() * 100 + 50;
+                const color = i % 3 === 0 ? '--primary' : i % 3 === 1 ? '--secondary' : '--accent';
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = `var(${color})`;
+                particle.style.opacity = `${Math.random() * 0.1 + 0.05}`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // ========== ITEM MANAGEMENT ==========
+        const myItems = [
+            { id: 1, name: "كاميرا DSLR متقدمة", value: 3500, image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f", category: "إلكترونيات", status: "متاح" },
+            { id: 2, name: "كتاب برمجة متقدم", value: 150, image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c", category: "كتب", status: "متاح" },
+            { id: 3, name: "حذاء رياضي جديد", value: 180, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff", category: "رياضة", status: "متاح" },
+            { id: 4, name: "حقيبة جلدية", value: 250, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3", category: "أكسسوارات", status: "قيد التفاوض" },
+            { id: 5, name: "ساعة ذكية", value: 800, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30", category: "إلكترونيات", status: "متاح" }
+        ];
+
+        const theirItems = [
+            { id: 6, name: "سماعات لاسلكية فاخرة", value: 1200, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e", category: "إلكترونيات", owner: "سارة أحمد", rating: 4.8 },
+            { id: 7, name: "دراجة هوائية رياضية", value: 950, image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e", category: "رياضة", owner: "محمد خالد", rating: 4.9 },
+            { id: 8, name: "آلة كاتبة قديمة", value: 450, image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176", category: "تحف", owner: "يوسف أحمد", rating: 4.7 },
+            { id: 9, name: "مجموعة أدوات مطبخ", value: 320, image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136", category: "أدوات منزلية", owner: "فاطمة محمد", rating: 4.6 },
+            { id: 10, name: "لوحة فنية", value: 650, image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5", category: "فنون", owner: "خالد سعيد", rating: 4.8 }
+        ];
+
+        let selectedMyItem = null;
+        let selectedTheirItem = null;
+
+        function initializeItems() {
+            const myItemsGrid = document.getElementById('myItemsGrid');
+            const theirItemsGrid = document.getElementById('theirItemsGrid');
+            
+            // أغراضي
+            myItems.forEach(item => {
+                const itemElement = createItemElement(item, 'my');
+                myItemsGrid.appendChild(itemElement);
+            });
+            
+            // أغراض الطرف الآخر
+            theirItems.forEach(item => {
+                const itemElement = createItemElement(item, 'their');
+                theirItemsGrid.appendChild(itemElement);
+            });
+            
+            // اختيار أول عنصرين افتراضياً
+            setTimeout(() => {
+                selectItem(1, 'my');
+                selectItem(6, 'their');
+            }, 100);
+            
+            // إعداد البحث
+            const searchInput = document.getElementById('searchItems');
+            searchInput.addEventListener('input', function() {
+                filterTheirItems(this.value);
+            });
+        }
+
+        function createItemElement(item, type) {
+            const div = document.createElement('div');
+            div.className = 'item-select';
+            div.dataset.id = item.id;
+            div.dataset.type = type;
+            
+            div.innerHTML = `
+                <img src="${item.image}" alt="${item.name}" class="item-image">
+                <div class="item-name">${item.name}</div>
+                <div class="item-value">${item.value.toLocaleString()} ₪</div>
+                ${type === 'their' ? 
+                    `<div class="item-owner" style="margin-top: 0.5rem;">
+                        <img src="https://randomuser.me/api/portraits/${item.owner.includes('سارة') || item.owner.includes('فاطمة') ? 'women' : 'men'}/${Math.floor(Math.random() * 50)}.jpg" 
+                             alt="${item.owner}" 
+                             style="width: 30px; height: 30px; border-radius: 50%;">
+                        <span style="font-size: 0.8rem; color: var(--gray);">${item.owner}</span>
+                    </div>` : 
+                    `<div style="font-size: 0.8rem; color: ${item.status === 'متاح' ? '#4CAF50' : '#FF9800'}; margin-top: 0.5rem;">
+                        <i class="fas fa-circle" style="font-size: 0.6rem;"></i> ${item.status}
+                    </div>`
+                }
+            `;
+            
+            div.addEventListener('click', () => {
+                selectItem(item.id, type);
+            });
+            
+            return div;
+        }
+
+        function selectItem(itemId, type) {
+            const items = type === 'my' ? myItems : theirItems;
+            const item = items.find(i => i.id === itemId);
+            
+            if (!item) return;
+            
+            if (type === 'my') {
+                // إلغاء تحديد العنصر السابق
+                if (selectedMyItem) {
+                    const prevElement = document.querySelector(`[data-id="${selectedMyItem}"][data-type="my"]`);
+                    if (prevElement) prevElement.classList.remove('selected');
+                }
+                
+                // تحديد العنصر الجديد
+                selectedMyItem = itemId;
+                const element = document.querySelector(`[data-id="${itemId}"][data-type="my"]`);
+                if (element) {
+                    element.classList.add('selected');
+                    
+                    // تحديث المعاينة
+                    updateMySelectedItem(item);
+                }
+            } else {
+                // إلغاء تحديد العنصر السابق
+                if (selectedTheirItem) {
+                    const prevElement = document.querySelector(`[data-id="${selectedTheirItem}"][data-type="their"]`);
+                    if (prevElement) prevElement.classList.remove('selected');
+                }
+                
+                // تحديد العنصر الجديد
+                selectedTheirItem = itemId;
+                const element = document.querySelector(`[data-id="${itemId}"][data-type="their"]`);
+                if (element) {
+                    element.classList.add('selected');
+                    
+                    // تحديث المعاينة
+                    updateTheirSelectedItem(item);
+                }
+            }
+            
+            // تحديث الخطوة الأولى
+            updateStep1Status();
+        }
+
+        function filterTheirItems(searchTerm) {
+            const items = document.querySelectorAll('[data-type="their"]');
+            const term = searchTerm.toLowerCase();
+            
+            items.forEach(item => {
+                const name = item.querySelector('.item-name').textContent.toLowerCase();
+                const category = item.querySelector('.item-value').nextElementSibling?.textContent?.toLowerCase() || '';
+                
+                if (name.includes(term) || category.includes(term)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function updateMySelectedItem(item) {
+            const container = document.getElementById('mySelectedItem');
+            if (!container) return;
+            
+            container.innerHTML = `
+                <img class="item-image" 
+                     src="${item.image}" 
+                     alt="${item.name}"
+                     style="width: 120px; height: 120px;">
+                <h4 class="item-name">${item.name}</h4>
+                <div class="item-value">${item.value.toLocaleString()} ₪</div>
+                <div class="item-owner">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                         alt="أحمد محمد" 
+                         class="owner-avatar">
+                    <span class="owner-name">أحمد محمد (أنت)</span>
+                </div>
+            `;
+        }
+
+        function updateTheirSelectedItem(item) {
+            const container = document.getElementById('theirSelectedItem');
+            if (!container) return;
+            
+            const ownerImage = item.owner.includes('سارة') || item.owner.includes('فاطمة') ? 'women' : 'men';
+            const ownerId = Math.floor(Math.random() * 50);
+            
+            container.innerHTML = `
+                <img class="item-image" 
+                     src="${item.image}" 
+                     alt="${item.name}"
+                     style="width: 120px; height: 120px;">
+                <h4 class="item-name">${item.name}</h4>
+                <div class="item-value">${item.value.toLocaleString()} ₪</div>
+                <div class="item-owner">
+                    <img src="https://randomuser.me/api/portraits/${ownerImage}/${ownerId}.jpg" 
+                         alt="${item.owner}" 
+                         class="owner-avatar">
+                    <span class="owner-name">${item.owner}</span>
+                </div>
+            `;
+        }
+
+        // ========== STEP MANAGEMENT ==========
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function setupSteps() {
+            // تحديث الأزرار
+            updateButtons();
+            
+            // إعداد نقاط التقدم
+            setupProgressDots();
+            
+            // تحديث حالات الاتصال
+            updateConnectors();
+        }
+
+        function nextStep() {
+            // التحقق من صحة الخطوة الحالية
+            if (!validateCurrentStep()) {
+                return;
+            }
+            
+            if (currentStep < totalSteps) {
+                // الانتقال للخطوة التالية
+                goToStep(currentStep + 1);
+            } else {
+                // الخطوة الأخيرة: إرسال طلب التبادل
+                submitSwap();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                goToStep(currentStep - 1);
+            }
+        }
+
+        function goToStep(step) {
+            // تحديث الخطوات
+            document.querySelectorAll('.process-step').forEach(s => {
+                s.classList.remove('active');
+            });
+            
+            document.querySelector(`[data-step="${step}"]`).classList.add('active');
+            
+            // تحديث المحتوى
+            document.querySelectorAll('.swap-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            // تحديث نقاط التقدم
+            updateProgressDots(step);
+            
+            // تحديث حالات الاتصال
+            updateConnectors();
+            
+            // تحديث الأزرار
+            updateButtons();
+            
+            // تحديث الخطوة الحالية
+            currentStep = step;
+            
+            // إضافة تأثير
+            const content = document.getElementById(`step${step}`);
+            content.style.animation = 'none';
+            setTimeout(() => {
+                content.style.animation = 'fadeIn 0.5s ease';
+            }, 10);
+        }
+
+        function validateCurrentStep() {
+            switch (currentStep) {
+                case 1:
+                    return validateStep1();
+                case 2:
+                    return validateStep2();
+                case 3:
+                    return validateStep3();
+                default:
+                    return true;
+            }
+        }
+
+        function validateStep1() {
+            if (!selectedMyItem || !selectedTheirItem) {
+                showMessage('يرجى اختيار غرضين للتبادل', 'error');
+                return false;
+            }
+            return true;
+        }
+
+        function validateStep2() {
+            // هنا يمكن إضافة تحقق إضافي للخطوة 2
+            return true;
+        }
+
+        function validateStep3() {
+            const termsAccepted = document.getElementById('termsCheckbox').classList.contains('checked');
+            if (!termsAccepted) {
+                showMessage('يرجى الموافقة على شروط التبادل', 'error');
+                return false;
+            }
+            
+            const deliverySelected = document.querySelector('.delivery-option.selected');
+            if (!deliverySelected) {
+                showMessage('يرجى اختيار طريقة التسليم', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function updateStep1Status() {
+            const nextBtn = document.getElementById('nextBtn');
+            if (selectedMyItem && selectedTheirItem) {
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('btn-disabled');
+            } else {
+                nextBtn.disabled = true;
+                nextBtn.classList.add('btn-disabled');
+            }
+        }
+
+        // ========== PROGRESS INDICATORS ==========
+        function setupProgressDots() {
+            document.querySelectorAll('.progress-dot').forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const step = parseInt(this.dataset.step);
+                    if (step < currentStep) {
+                        goToStep(step);
+                    }
+                });
+            });
+        }
+
+        function updateProgressDots(step) {
+            document.querySelectorAll('.progress-dot').forEach(dot => {
+                const dotStep = parseInt(dot.dataset.step);
+                if (dotStep <= step) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function updateConnectors() {
+            const connectors = ['connector1', 'connector2', 'connector3'];
+            
+            connectors.forEach((connectorId, index) => {
+                const connector = document.getElementById(connectorId);
+                if (currentStep > index + 1) {
+                    connector.classList.add('active');
+                } else {
+                    connector.classList.remove('active');
+                }
+            });
+        }
+
+        // ========== BUTTON MANAGEMENT ==========
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // زر السابق
+            if (currentStep === 1) {
+                prevBtn.disabled = true;
+                prevBtn.classList.add('btn-disabled');
+            } else {
+                prevBtn.disabled = false;
+                prevBtn.classList.remove('btn-disabled');
+            }
+            
+            // زر التالي
+            if (currentStep === totalSteps) {
+                nextBtn.innerHTML = `
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال طلب التبادل
+                `;
+            } else {
+                nextBtn.innerHTML = `
+                    التالي
+                    <i class="fas fa-arrow-left"></i>
+                `;
+            }
+        }
+
+        // ========== DELIVERY OPTIONS ==========
+        function setupDeliveryOptions() {
+            document.querySelectorAll('.delivery-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    selectDeliveryOption(this.dataset.delivery);
+                });
+            });
+        }
+
+        function selectDeliveryOption(deliveryType) {
+            document.querySelectorAll('.delivery-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            const selectedOption = document.querySelector(`[data-delivery="${deliveryType}"]`);
+            if (selectedOption) {
+                selectedOption.classList.add('selected');
+            }
+        }
+
+        // ========== TERMS & CONDITIONS ==========
+        function setupTerms() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checkboxSpan = this.nextElementSibling;
+                    checkboxSpan.classList.toggle('checked');
+                });
+            });
+        }
+
+        function toggleTerms() {
+            const checkbox = document.getElementById('termsCheckbox');
+            checkbox.classList.toggle('checked');
+            
+            // تأثير النقر
+            checkbox.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                checkbox.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // ========== SUBMIT SWAP ==========
+        function submitSwap() {
+            const submitBtn = document.getElementById('nextBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // جمع بيانات التبادل
+            const swapData = {
+                myItem: myItems.find(item => item.id === selectedMyItem),
+                theirItem: theirItems.find(item => item.id === selectedTheirItem),
+                delivery: document.querySelector('.delivery-option.selected')?.dataset.delivery,
+                location: document.getElementById('deliveryLocation').value,
+                termsAccepted: true,
+                additionalOptions: {
+                    addCash: document.getElementById('addCash').checked,
+                    addAnotherItem: document.getElementById('addAnotherItem').checked,
+                    insurance: document.getElementById('insurance').checked
+                },
+                swapId: `SWAP-#2024-${Math.floor(Math.random() * 1000).toString().padStart(3, '0')}`,
+                createdAt: new Date().toISOString(),
+                status: 'pending'
+            };
+            
+            // عرض التحميل
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري إرسال الطلب...';
+            submitBtn.disabled = true;
+            
+            // محاكاة عملية الإرسال
+            setTimeout(() => {
+                // حفظ بيانات التبادل (في الواقع سيتم إرسالها للسيرفر)
+                const swaps = JSON.parse(localStorage.getItem('swaps') || '[]');
+                swaps.push(swapData);
+                localStorage.setItem('swaps', JSON.stringify(swaps));
+                
+                // الانتقال للخطوة الأخيرة
+                goToStep(4);
+                
+                // عرض نجاح الإرسال
+                showMessage('✅ تم إرسال طلب التبادل بنجاح!', 'success');
+                
+                // تحديث زر الإرسال
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // تحديث رقم التبادل
+                document.querySelector('.swap-id').textContent = swapData.swapId;
+                
+            }, 2000);
+        }
+
+        // ========== CHAT FUNCTIONS ==========
+        function toggleChat() {
+            // هنا يمكن فتح نافذة الدردشة
+            showMessage('💬 يمكنك بدء المحادثة مع الطرف الآخر بعد قبول طلب التبادل', 'info');
+        }
+
+        // ========== MESSAGE SYSTEM ==========
+        function showMessage(message, type = 'info') {
+            const existingMessage = document.querySelector('.message-alert');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-alert ${type}`;
+            
+            const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+            messageDiv.innerHTML = `
+                <span>${icon} ${message}</span>
+                <button onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'rgba(76, 175, 80, 0.9)' : 
+                           type === 'error' ? 'rgba(244, 67, 54, 0.9)' : 'rgba(33, 150, 243, 0.9)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: var(--radius-md);
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            // إضافة أنيميشن
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // إزالة الرسالة بعد 5 ثواني
+            setTimeout(() => {
+                messageDiv.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    messageDiv.remove();
+                }, 300);
+            }, 5000);
+        }
+
+        // ========== KEYBOARD SHORTCUTS ==========
+        document.addEventListener('keydown', function(e) {
+            // السهم الأيمن للانتقال للخطوة التالية
+            if (e.key === 'ArrowLeft' && currentStep < totalSteps) {
+                e.preventDefault();
+                nextStep();
+            }
+            
+            // السهم الأيسر للعودة للخطوة السابقة
+            if (e.key === 'ArrowRight' && currentStep > 1) {
+                e.preventDefault();
+                previousStep();
+            }
+            
+            // Enter للانتقال للخطوة التالية
+            if (e.key === 'Enter' && currentStep < totalSteps) {
+                e.preventDefault();
+                nextStep();
+            }
+            
+            // Escape للعودة للوحة التحكم
+            if (e.key === 'Escape') {
+                if (confirm('هل تريد العودة للوحة التحكم؟ سيتم فقدان بيانات التبادل غير المحفوظة.')) {
+                    window.location.href = 'app.html';
+                }
+            }
+        });
+
+        // ========== CONSOLE GREETING ==========
+        console.log(`
+        🔄 صفحة التبادل - Swaply Ultra
+        🎯 نظام تبادل متعدد الخطوات
+        🛒 اختيار الأغراض بسهولة
+        ⚖️ مقارنة القيم تلقائياً
+        📦 خيارات تسليم متنوعة
+        🤖 اقتراحات ذكية من الذكاء الاصطناعي
+        📝 تأكيد الخطوة بخطوة
+        ⚡ أداء سريع وواجهة سلسة
+        `);
+
+
+        
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👤 بروفايلي | Swaply Ultra</title>
+    
+    <!-- 🔥 الروابط الأساسية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <script  type="module" src="js/api.js"></script>
+    
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --dark: #0A0A1F;
+            --darker: #050510;
+            --light: #FFFFFF;
+            --gray: #8A8AA3;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #36D1DC 100%);
+            --gradient-2: linear-gradient(135deg, #FF6584 0%, #FFD166 100%);
+            --gradient-3: linear-gradient(135deg, #7B2CBF 0%, #9D4EDD 100%);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ========== LAYOUT ========== */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .profile-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--gradient);
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 30px rgba(108, 99, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .avatar-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .avatar-container:hover .avatar-overlay {
+            opacity: 1;
+        }
+
+        .avatar-container:hover .profile-avatar {
+            transform: scale(1.05);
+        }
+
+        .online-status {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 20px;
+            height: 20px;
+            background: var(--success);
+            border: 3px solid var(--dark);
+            border-radius: 50%;
+        }
+
+        .profile-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-username {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .profile-badges {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .badge-premium {
+            background: var(--gradient-2);
+            color: white;
+        }
+
+        .badge-verified {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .badge-top-trader {
+            background: var(--gradient-3);
+            color: white;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-mini {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+        }
+
+        .stat-mini-number {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-mini-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .btn-profile {
+            padding: 0.8rem;
+            border-radius: var(--radius-md);
+            border: none;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-profile-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-profile-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-profile-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--glass-border);
+        }
+
+        .btn-profile-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ========== NAVIGATION ========== */
+        .profile-nav {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-header {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            color: var(--gray);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .nav-link:hover {
+            color: white;
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link.active {
+            background: rgba(108, 99, 255, 0.2);
+            color: white;
+        }
+
+        .nav-link.active::before {
+            left: 0;
+        }
+
+        .nav-badge {
+            margin-right: auto;
+            background: var(--secondary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .content-title {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ========== DASHBOARD CARDS ========== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(108, 99, 255, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .dashboard-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .card-progress {
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* ========== ACTIVITY FEED ========== */
+        .activity-feed {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .activity-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.success {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+
+        .activity-icon.warning {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning);
+        }
+
+        .activity-icon.info {
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--light);
+        }
+
+        .activity-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* ========== ITEMS GRID ========== */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .item-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .item-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-available {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge-pending {
+            background: var(--warning);
+            color: white;
+        }
+
+        .item-content {
+            padding: 1rem;
+        }
+
+        .item-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .item-value {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-item {
+            flex: 1;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+
+        .btn-item-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-item-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* ========== SWAPS SECTION ========== */
+        .swaps-container {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .swap-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .swap-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 1rem;
+            width: 2px;
+            height: 100%;
+            background: var(--gradient);
+        }
+
+        .swap-item {
+            position: relative;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary);
+        }
+
+        .swap-dot {
+            position: absolute;
+            top: 2rem;
+            left: -2.4rem;
+            width: 20px;
+            height: 20px;
+            background: var(--gradient);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(108, 99, 255, 0.5);
+        }
+
+        .swap-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .swap-title {
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .swap-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .status-completed {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .swap-details {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .swap-item-detail {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+        }
+
+        .swap-arrow {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .swap-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        /* ========== SETTINGS ========== */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .settings-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--light);
+        }
+
+        .setting-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: '';
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background: white;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background: var(--gradient);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* ========== ACHIEVEMENTS ========== */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .achievement-card {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        .achievement-card.locked {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        .achievement-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 0.8rem;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .achievement-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .achievement-desc {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* ========== MODAL ========== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            padding: 2rem;
+        }
+
+        .modal {
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            animation: modalAppear 0.3s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 1rem;
+            }
+            
+            .dashboard-grid,
+            .items-grid,
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .swap-details {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-card {
+                padding: 1.5rem;
+            }
+            
+            .avatar-container {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+
+        /* ========== ANIMATIONS ========== */
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(108, 99, 255, 0);
+            }
+        }
+
+        /* ========== UTILITY CLASSES ========== */
+        .text-gradient {
+            background: var(--gradient);
+            
+            
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-effect {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .visible {
+            display: block !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 🎪 حاوية البروفايل -->
+    <div class="profile-container">
+        <!-- 📱 الشريط الجانبي -->
+        <aside class="sidebar">
+            <!-- 🎴 بطاقة البروفايل -->
+            <div class="profile-card">
+                <div class="avatar-container">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                         alt="صورة البروفايل" 
+                         class="profile-avatar">
+                    <div class="avatar-overlay" onclick="openAvatarModal()">
+                        <i class="fas fa-camera fa-2x"></i>
+                    </div>
+                    <div class="online-status pulse"></div>
+                </div>
+                
+                <div class="profile-info">
+                    <h2>أحمد محمد</h2>
+                    <p class="profile-username">@ahmed_mohammed</p>
+                    
+                    <div class="profile-badges">
+                        <span class="badge badge-premium">
+                            <i class="fas fa-crown"></i>
+                            بريميوم
+                        </span>
+                        <span class="badge badge-verified">
+                            <i class="fas fa-check-circle"></i>
+                            موثّق
+                        </span>
+                        <span class="badge badge-top-trader">
+                            <i class="fas fa-trophy"></i>
+                            متبادل متميز
+                        </span>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-mini">
+                            <div class="stat-mini-number">42</div>
+                            <div class="stat-mini-label">تبادل</div>
+                        </div>
+                        <div class="stat-mini">
+                            <div class="stat-mini-number">4.9</div>
+                            <div class="stat-mini-label">تقييم</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="btn-profile btn-profile-primary" onclick="editProfile()">
+                            <i class="fas fa-edit"></i>
+                            تعديل البروفايل
+                        </button>
+                        <button class="btn-profile btn-profile-secondary" onclick="shareProfile()">
+                            <i class="fas fa-share-alt"></i>
+                            مشاركة البروفايل
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 🧭 قائمة التنقل -->
+            <nav class="profile-nav">
+                <div class="nav-header">
+                    <i class="fas fa-bars"></i>
+                    <span>القائمة</span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link active" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#items" class="nav-link" onclick="showSection('items')">
+                            <i class="fas fa-box"></i>
+                            <span>أغراضي</span>
+                            <span class="nav-badge">8</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#swaps" class="nav-link" onclick="showSection('swaps')">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>التبادلات</span>
+                            <span class="nav-badge">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#favorites" class="nav-link" onclick="showSection('favorites')">
+                            <i class="fas fa-heart"></i>
+                            <span>المفضلة</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#achievements" class="nav-link" onclick="showSection('achievements')">
+                            <i class="fas fa-trophy"></i>
+                            <span>الإنجازات</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link" onclick="showSection('settings')">
+                            <i class="fas fa-cog"></i>
+                            <span>الإعدادات</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>العودة للرئيسية</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- 🎪 المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- 📊 قسم لوحة التحكم -->
+            <section id="dashboard" class="content-section animate-fade-in">
+                <div class="content-header">
+                    <h2 class="content-title">لوحة التحكم الشخصية</h2>
+                    <div class="date-selector">
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+                
+                <!-- 📈 بطاقات الإحصائيات -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-exchange-alt"></i>
+                                إجمالي التبادلات
+                            </h3>
+                            <span class="trend up">+12%</span>
+                        </div>
+                        <div class="card-value">42</div>
+                        <div class="card-label">تبادل ناجح هذا الشهر</div>
+                        <div class="card-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>هدف الشهر: 50 تبادل</span>
+                                <span>85%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-star"></i>
+                                متوسط التقييم
+                            </h3>
+                            <span class="trend up">+0.2</span>
+                        </div>
+                        <div class="card-value">4.9</div>
+                        <div class="card-label">من 5 نجوم</div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-coins"></i>
+                                القيمة المتبادلة
+                            </h3>
+                            <span class="trend up">+25%</span>
+                        </div>
+                        <div class="card-value">24,500 ₪</div>
+                        <div class="card-label">إجمالي قيمة التبادلات</div>
+                        <div class="card-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>الهدف السنوي: 35,000 ₪</span>
+                                <span>65%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-bolt"></i>
+                                مستوى النشاط
+                            </h3>
+                            <span class="trend up">+18%</span>
+                        </div>
+                        <div class="card-value">97%</div>
+                        <div class="card-label">نشط خلال 30 يومًا</div>
+                        <div class="activity-meter">
+                            <div class="activity-dots">
+                                <span class="dot active"></span>
+                                <span class="dot active"></span>
+                                <span class="dot active"></span>
+                                <span class="dot active"></span>
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 📝 النشاط الأخير -->
+                <div class="activity-feed">
+                    <h3 class="content-title" style="margin-bottom: 1.5rem;">
+                        <i class="fas fa-history"></i>
+                        النشاط الأخير
+                    </h3>
+                    
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4 class="activity-title">تبادل ناجح</h4>
+                                <p class="activity-description">
+                                    قمت بتبادل كاميرا DSLR مع سماعات لاسلكية مع المستخدم سارة
+                                </p>
+                                <span class="activity-time">منذ ساعتين</span>
+                            </div>
+                        </li>
+                        
+                        <li class="activity-item">
+                            <div class="activity-icon info">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4 class="activity-title">إضافة غرض جديد</h4>
+                                <p class="activity-description">
+                                    أضفت كتاب برمجة متقدم إلى قائمة أغراضك
+                                </p>
+                                <span class="activity-time">منذ يوم واحد</span>
+                            </div>
+                        </li>
+                        
+                        <li class="activity-item">
+                            <div class="activity-icon warning">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4 class="activity-title">طلب تبادل جديد</h4>
+                                <p class="activity-description">
+                                    تلقيت طلب تبادل جديد على حقيبتك الجلدية
+                                </p>
+                                <span class="activity-time">منذ 3 أيام</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- 📦 قسم أغراضي -->
+            <section id="items" class="content-section hidden">
+                <div class="content-header">
+                    <h2 class="content-title">أغراضي</h2>
+                    <button class="btn btn-primary" onclick="addNewItem()">
+                        <i class="fas fa-plus"></i>
+                        إضافة غرض جديد
+                    </button>
+                </div>
+                
+                <div class="items-grid">
+                    <!-- عنصر 1 -->
+                    <div class="item-card">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" 
+                             alt="كاميرا" 
+                             class="item-image">
+                        <span class="item-badge badge-available">متوفر</span>
+                        <div class="item-content">
+                            <h3 class="item-title">كاميرا DSLR متقدمة</h3>
+                            <div class="item-meta">
+                                <span class="item-value">3,500 ₪</span>
+                                <span class="item-category">إلكترونيات</span>
+                            </div>
+                            <div class="item-actions">
+                                <button class="btn-item btn-item-primary">تعديل</button>
+                                <button class="btn-item btn-item-secondary">حذف</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- عنصر 2 -->
+                    <div class="item-card">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" 
+                             alt="سماعات" 
+                             class="item-image">
+                        <span class="item-badge badge-pending">قيد التفاوض</span>
+                        <div class="item-content">
+                            <h3 class="item-title">سماعات لاسلكية فاخرة</h3>
+                            <div class="item-meta">
+                                <span class="item-value">1,200 ₪</span>
+                                <span class="item-category">إلكترونيات</span>
+                            </div>
+                            <div class="item-actions">
+                                <button class="btn-item btn-item-primary">عرض الطلبات</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- إضافة المزيد من العناصر -->
+                </div>
+            </section>
+            
+            <!-- 🔄 قسم التبادلات -->
+            <section id="swaps" class="content-section hidden">
+                <div class="content-header">
+                    <h2 class="content-title">التبادلات</h2>
+                    <div class="filter-buttons">
+                        <button class="btn btn-secondary active">الجميع</button>
+                        <button class="btn btn-secondary">قيد الانتظار</button>
+                        <button class="btn btn-secondary">مكتملة</button>
+                    </div>
+                </div>
+                
+                <div class="swaps-container">
+                    <div class="swap-timeline">
+                        <!-- تبادل 1 -->
+                        <div class="swap-item">
+                            <div class="swap-dot"></div>
+                            <div class="swap-header">
+                                <h4 class="swap-title">تبادل #00124</h4>
+                                <span class="swap-status status-pending">قيد الانتظار</span>
+                            </div>
+                            <div class="swap-details">
+                                <div class="swap-item-detail">
+                                    <h5>كاميرا DSLR</h5>
+                                    <p>3,500 ₪</p>
+                                </div>
+                                <div class="swap-arrow">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div class="swap-item-detail">
+                                    <h5>سماعات لاسلكية</h5>
+                                    <p>1,200 ₪</p>
+                                </div>
+                            </div>
+                            <p>مع المستخدم: سارة أحمد</p>
+                            <div class="swap-actions">
+                                <button class="btn-item btn-item-primary">قبول</button>
+                                <button class="btn-item btn-item-secondary">رفض</button>
+                            </div>
+                        </div>
+                        
+                        <!-- تبادل 2 -->
+                        <div class="swap-item">
+                            <div class="swap-dot"></div>
+                            <div class="swap-header">
+                                <h4 class="swap-title">تبادل #00123</h4>
+                                <span class="swap-status status-completed">مكتمل</span>
+                            </div>
+                            <div class="swap-details">
+                                <div class="swap-item-detail">
+                                    <h5>كتاب برمجة</h5>
+                                    <p>150 ₪</p>
+                                </div>
+                                <div class="swap-arrow">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div class="swap-item-detail">
+                                    <h5>حذاء رياضي</h5>
+                                    <p>180 ₪</p>
+                                </div>
+                            </div>
+                            <p>مع المستخدم: محمد خالد</p>
+                            <p>تم التبادل في: 2024-01-15</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- ⭐ قسم الإنجازات -->
+            <section id="achievements" class="content-section hidden">
+                <div class="content-header">
+                    <h2 class="content-title">الإنجازات</h2>
+                    <div class="progress-summary">
+                        <span>12/25 إنجاز مكتمل</span>
+                    </div>
+                </div>
+                
+                <div class="achievements-grid">
+                    <!-- إنجاز 1 -->
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h4 class="achievement-title">المبتدئ</h4>
+                        <p class="achievement-desc">أول تبادل ناجح</p>
+                    </div>
+                    
+                    <!-- إنجاز 2 -->
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4 class="achievement-title">سريع الاستجابة</h4>
+                        <p class="achievement-desc">رد في أقل من ساعة</p>
+                    </div>
+                    
+                    <!-- إنجاز 3 -->
+                    <div class="achievement-card locked">
+                        <div class="achievement-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h4 class="achievement-title">الملك</h4>
+                        <p class="achievement-desc">50 تبادل ناجح</p>
+                    </div>
+                    
+                    <!-- المزيد من الإنجازات -->
+                </div>
+            </section>
+            
+            <!-- ⚙️ قسم الإعدادات -->
+            <section id="settings" class="content-section hidden">
+                <div class="content-header">
+                    <h2 class="content-title">الإعدادات</h2>
+                </div>
+                
+                <div class="settings-grid">
+                    <!-- إعدادات الحساب -->
+                    <div class="settings-card">
+                        <h3 class="card-title" style="margin-bottom: 1.5rem;">
+                            <i class="fas fa-user-cog"></i>
+                            إعدادات الحساب
+                        </h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>الإشعارات</h4>
+                                <p>تلقي إشعارات عن التبادلات الجديدة</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>الخصوصية</h4>
+                                <p>إخفاء بروفايلي عن غير المسجلين</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>الوضع الليلي</h4>
+                                <p>تفعيل الوضع المظلم</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- إعدادات الأمان -->
+                    <div class="settings-card">
+                        <h3 class="card-title" style="margin-bottom: 1.5rem;">
+                            <i class="fas fa-shield-alt"></i>
+                            الأمان
+                        </h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>المصادقة الثنائية</h4>
+                                <p>طبقة أمان إضافية لحسابك</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>تسجيل الدخول الحيوي</h4>
+                                <p>استخدم بصمة الإصبع للدخول</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 🎭 نافذة تعديل الصورة -->
+    <div class="modal-overlay" id="avatarModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>تغيير صورة البروفايل</h3>
+                <button class="btn btn-secondary" onclick="closeAvatarModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="avatar-upload">
+                    <div class="upload-area" id="dropArea">
+                        <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                        <p>اسحب وأفلت الصورة هنا أو انقر للاختيار</p>
+                        <input type="file" id="avatarInput" accept="image/*" hidden>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAvatarModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveAvatar()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📁 JavaScript -->
+    <script>
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث التاريخ الحالي
+            updateDate();
+            
+            // تهيئة المكونات
+            setupSections();
+            setupInteractions();
+            setupStats();
+            
+            console.log('🚀 بروفايل Swaply Ultra - جاهز للاستخدام!');
+        });
+
+        // ========== SECTION MANAGEMENT ==========
+        function setupSections() {
+            // إظهار قسم لوحة التحكم افتراضيًا
+            showSection('dashboard');
+        }
+
+        function showSection(sectionId) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // إظهار القسم المطلوب
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('animate-fade-in');
+            }
+            
+            // تحديث القائمة النشطة
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const activeLink = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // إضافة تأثير النقر
+            if (targetSection) {
+                targetSection.style.animation = 'none';
+                setTimeout(() => {
+                    targetSection.style.animation = 'fadeIn 0.5s ease';
+                }, 10);
+            }
+        }
+
+        // ========== DATE & TIME ==========
+        function updateDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const dateString = now.toLocaleDateString('ar-EG', options);
+            document.getElementById('currentDate').textContent = dateString;
+            
+            // تحديث التاريخ كل دقيقة
+            setTimeout(updateDate, 60000);
+        }
+
+        // ========== INTERACTIONS ==========
+        function setupInteractions() {
+            // تأثيرات الأزرار
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    btn.style.transform = 'translateY(-2px)';
+                });
+                
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translateY(0)';
+                });
+                
+                btn.addEventListener('mousedown', () => {
+                    btn.style.transform = 'scale(0.95)';
+                });
+                
+                btn.addEventListener('mouseup', () => {
+                    btn.style.transform = 'scale(1)';
+                });
+            });
+            
+            // تأثيرات الكروت
+            document.querySelectorAll('.dashboard-card, .item-card, .achievement-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // نظام السحب والإفلات لتحميل الصور
+            const dropArea = document.getElementById('dropArea');
+            const avatarInput = document.getElementById('avatarInput');
+            
+            if (dropArea && avatarInput) {
+                dropArea.addEventListener('click', () => {
+                    avatarInput.click();
+                });
+                
+                dropArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    dropArea.style.borderColor = 'var(--primary)';
+                    dropArea.style.background = 'rgba(108, 99, 255, 0.1)';
+                });
+                
+                dropArea.addEventListener('dragleave', () => {
+                    dropArea.style.borderColor = '';
+                    dropArea.style.background = '';
+                });
+                
+                dropArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dropArea.style.borderColor = '';
+                    dropArea.style.background = '';
+                    
+                    const file = e.dataTransfer.files[0];
+                    if (file && file.type.startsWith('image/')) {
+                        handleAvatarUpload(file);
+                    }
+                });
+                
+                avatarInput.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        handleAvatarUpload(file);
+                    }
+                });
+            }
+            
+            // نظام التبديل
+            document.querySelectorAll('.toggle-switch input').forEach(toggle => {
+                toggle.addEventListener('change', function() {
+                    const label = this.parentElement;
+                    if (this.checked) {
+                        label.style.animation = 'none';
+                        setTimeout(() => {
+                            label.style.animation = 'pulse 0.3s ease';
+                        }, 10);
+                    }
+                });
+            });
+        }
+
+        // ========== AVATAR MANAGEMENT ==========
+        function openAvatarModal() {
+            document.getElementById('avatarModal').style.display = 'flex';
+        }
+
+        function closeAvatarModal() {
+            document.getElementById('avatarModal').style.display = 'none';
+        }
+
+        function handleAvatarUpload(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const avatar = document.querySelector('.profile-avatar');
+                avatar.src = e.target.result;
+                
+                // إضافة تأثير التغيير
+                avatar.style.animation = 'none';
+                setTimeout(() => {
+                    avatar.style.animation = 'pulse 0.5s ease';
+                }, 10);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveAvatar() {
+            // هنا نرسل الصورة للسيرفر
+            alert('✅ تم حفظ صورة البروفايل بنجاح!');
+            closeAvatarModal();
+        }
+
+        // ========== PROFILE ACTIONS ==========
+        function editProfile() {
+            alert('🎨 جاري تحميل محرر البروفايل المتقدم...');
+            // هنا نفتح نافذة تعديل البروفايل
+        }
+
+        function shareProfile() {
+            const profileUrl = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'بروفايل Swaply Ultra',
+                    text: 'شاهد بروفايلي على منصة Swaply Ultra!',
+                    url: profileUrl
+                });
+            } else {
+                navigator.clipboard.writeText(profileUrl);
+                alert('📋 تم نسخ رابط البروفايل إلى الحافظة!');
+            }
+        }
+
+        function addNewItem() {
+            showSection('items');
+            setTimeout(() => {
+                alert('📦 جاري تحميل نموذج إضافة الغرض الجديد...');
+                // هنا نفتح نافذة إضافة غرض جديد
+            }, 300);
+        }
+
+        // ========== STATS ANIMATION ==========
+        function setupStats() {
+            const statNumbers = document.querySelectorAll('.stat-mini-number, .card-value');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const element = entry.target;
+                        if (element.classList.contains('stat-mini-number')) {
+                            animateNumber(element);
+                        }
+                        observer.unobserve(element);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statNumbers.forEach(number => observer.observe(number));
+        }
+
+        function animateNumber(element) {
+            const target = parseInt(element.textContent) || parseInt(element.getAttribute('data-value')) || 0;
+            let current = 0;
+            const increment = target / 50;
+            const duration = 1500;
+            const stepTime = duration / 50;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, stepTime);
+        }
+
+        // ========== PROGRESS BARS ==========
+        document.querySelectorAll('.progress-fill').forEach(progress => {
+            const width = progress.style.width;
+            progress.style.width = '0%';
+            
+            setTimeout(() => {
+                progress.style.width = width;
+                progress.style.transition = 'width 1.5s ease';
+            }, 500);
+        });
+
+        // ========== ACHIEVEMENTS HOVER ==========
+        document.querySelectorAll('.achievement-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if (!card.classList.contains('locked')) {
+                    const icon = card.querySelector('.achievement-icon');
+                    icon.style.transform = 'scale(1.1) rotate(5deg)';
+                    icon.style.transition = 'transform 0.3s ease';
+                }
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.achievement-icon');
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // ========== RESPONSIVE MENU ==========
+        function toggleMobileMenu() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('mobile-visible');
+        }
+
+        // إضافة زر القائمة للموبايل
+        const mobileMenuBtn = document.createElement('button');
+        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        mobileMenuBtn.className = 'mobile-menu-btn';
+        mobileMenuBtn.style.cssText = `
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1000;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        `;
+        
+        document.body.appendChild(mobileMenuBtn);
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        
+        // التحقق من حجم الشاشة
+        function checkScreenSize() {
+            if (window.innerWidth <= 768) {
+                mobileMenuBtn.style.display = 'flex';
+                document.querySelector('.sidebar').classList.add('mobile-hidden');
+            } else {
+                mobileMenuBtn.style.display = 'none';
+                document.querySelector('.sidebar').classList.remove('mobile-hidden', 'mobile-visible');
+            }
+        }
+        
+        checkScreenSize();
+        window.addEventListener('resize', checkScreenSize);
+        
+        // إضافة أنماط الموبايل
+        const mobileStyles = document.createElement('style');
+        mobileStyles.textContent = `
+            @media (max-width: 768px) {
+                .sidebar.mobile-hidden {
+                    transform: translateX(-100%);
+                    opacity: 0;
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    height: 100vh;
+                    z-index: 999;
+                    background: var(--darker);
+                    transition: all 0.3s ease;
+                }
+                
+                .sidebar.mobile-visible {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                
+                .profile-container {
+                    padding-top: 80px;
+                }
+            }
+        `;
+        document.head.appendChild(mobileStyles);
+
+        // ========== CONSOLE MESSAGE ==========
+        console.log(`
+        🎨 بروفايل Swaply Ultra - مصمم بإبداع!
+        ✨ واجهة متكاملة مع مؤثرات متقدمة
+        📊 لوحة تحكم شخصية مع إحصائيات حية
+        🏆 نظام إنجازات وتحفيز
+        ⚙️ إعدادات متقدمة قابلة للتخصيص
+        📱 تصميم متجاوب مع جميع الشاشات
+        `);
+
+       
+    </script>
+    
+</body>
+</html>

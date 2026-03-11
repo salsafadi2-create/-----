@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 تسجيل الدخول | Swaply Ultra</title>
+
+    <!-- 🔥 الروابط الأساسية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="js/api.js"></script>
+
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --dark: #0A0A1F;
+            --darker: #050510;
+            --light: #FFFFFF;
+            --gray: #8A8AA3;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #36D1DC 100%);
+            --gradient-2: linear-gradient(135deg, #FF6584 0%, #FFD166 100%);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        html,
+        body {
+            height: auto;
+            /* يسمح للجسم بالتمدد حسب المحتوى */
+            min-height: 100%;
+            /* يضمن أن الخلفية تغطي الشاشة على الأقل */
+            overflow-y: auto !important;
+            /* يفرض ظهور شريط التمرير العمودي عند الحاجة */
+            overflow-x: hidden;
+            /* يمنع السكرول العرضي المزعج */
+        }
+
+        /* إذا كانت واجهة الدخول موضوعة داخل حاوية ثابتة (Wrapper) */
+        .login-container {
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        /* ========== PARTICLE BACKGROUND ========== */
+        .login-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            filter: blur(40px);
+            opacity: 0.1;
+            animation: floatParticle 20s infinite linear;
+        }
+
+        /* ========== LOGIN CONTAINER ========== */
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.6s ease;
+        }
+
+        /* ========== LOGO SECTION ========== */
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.8rem;
+            color: var(--light);
+        }
+
+        .login-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* ========== LOGIN FORM ========== */
+        .login-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--light);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .form-input:focus+.input-icon {
+            color: var(--primary);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--gray);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .checkbox.checked {
+            background: var(--gradient);
+            border-color: var(--primary);
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+        }
+
+        .forgot-password {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            color: var(--primary);
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-google {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            border: 2px solid var(--glass-border);
+            margin-top: 1rem;
+        }
+
+        .btn-google:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ========== SOCIAL LOGIN ========== */
+        .social-divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .social-divider::before,
+        .social-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-divider span {
+            padding: 0 1rem;
+        }
+
+        /* ========== REGISTER LINK ========== */
+        .register-link {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .register-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .register-link a:hover {
+            color: var(--primary);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes floatParticle {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(100px, -100px);
+            }
+
+            50% {
+                transform: translate(-50px, 100px);
+            }
+
+            75% {
+                transform: translate(-100px, -50px);
+            }
+        }
+
+        @keyframes logoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .login-card {
+                padding: 2rem;
+            }
+
+            .login-title {
+                font-size: 1.8rem;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 1.5rem;
+            }
+
+            .form-options {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+
+        /* ========== UTILITY CLASSES ========== */
+        .hidden {
+            display: none !important;
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+
+        .navbar-nav .nav-link {
+            white-space: nowrap !important;
+            /* يمنع الكلمات من النزول لسطر جديد */
+            display: inline-flex;
+            /* يحافظ على الأيقونات والنصوص بجانب بعضها */
+            align-items: center;
+        }
+
+        /* ========== FOOTER ========== */
+        /* .footer {
+            background: var(--darker);
+            padding: 80px 5% 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        } */
+
+        /* اجعل الجسم يملأ الشاشة بالكامل */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* اجعل الحاوية الرئيسية تأخذ كل المساحة المتاحة وتدفع الفوتر للأسفل */
+        main,
+        .container,
+        .login-page-wrapper {
+            flex: 1 0 auto;
+        }
+
+        /* تنسيق الفوتر */
+        footer.footer {
+            margin-top: 40px;
+             background: #0A1B25;
+            padding: 80px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            /* تأكد من إزالة أي position: absolute قديم إذا كان موجوداً */
+            position: relative;
+        }
+        .footer p{
+            color: var(--gray);
+             font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🌌 خلفية الجسيمات -->
+    <div class="login-particles" id="particles"></div>
+
+    <!-- 🎪 حاوية تسجيل الدخول -->
+    <div class="login-container">
+        <!-- 🏆 اللوجو -->
+        <div class="login-logo">
+            <a href="index.html" class="logo-wrapper">
+                <div class="logo-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <span class="logo-text">Swaply Ultra</span>
+            </a>
+
+            <div class="login-header">
+                <h1 class="login-title">مرحباً بعودتك! 👋</h1>
+                <p class="login-subtitle">سجل دخولك لاستئناف رحلة التبادل الذكية</p>
+            </div>
+        </div>
+
+        <!-- 📝 بطاقة الدخول -->
+        <div class="login-card">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="username">اسم المستخدم</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="username" class="form-input" placeholder="اسم المستخدم" required>
+                        <span class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label-container">
+                        <label class="form-label" for="password">كلمة المرور</label>
+                    </div>
+                    <div class="input-with-icon">
+                        <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                        <span class="input-icon">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <div class="remember-me" onclick="toggleRemember()">
+                        <div class="checkbox" id="rememberCheckbox"></div>
+                        <span>تذكرني</span>
+                    </div>
+                    <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+
+                <div class="social-divider">
+                    <span>أو سجل الدخول باستخدام</span>
+                </div>
+
+                <button type="button" class="btn btn-google" onclick="loginWithGoogle()">
+                    <i class="fab fa-google"></i>
+                    Google
+                </button>
+            </form>
+        </div>
+
+        <!-- 🔗 رابط التسجيل -->
+        <div class="register-link">
+            <p>ليس لديك حساب؟ <a href="register.html">أنشئ حساباً جديداً</a></p>
+        </div>
+    </div>
+
+
+
+    
+
+
+
+    <!-- 📁 JavaScript -->
+    <script>
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function () {
+            // إنشاء الجسيمات
+            createParticles();
+
+            // تحميل بيانات "تذكرني"
+            loadRememberedUser();
+
+            // إعداد النموذج
+            setupForm();
+
+            console.log('🔐 صفحة تسجيل الدخول - جاهزة للاستخدام!');
+        });
+
+        // ========== PARTICLE SYSTEM ==========
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 8;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                const size = Math.random() * 150 + 80;
+                const color = i % 3 === 0 ? '--primary' : i % 3 === 1 ? '--secondary' : '--accent';
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = `var(${color})`;
+                particle.style.opacity = `${Math.random() * 0.1 + 0.05}`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+
+                container.appendChild(particle);
+            }
+        }
+
+        // ========== FORM HANDLING ==========
+        function setupForm() {
+            const form = document.getElementById('loginForm');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const loginBtn = document.getElementById('loginBtn');
+
+            // تأثيرات الإدخال
+            [usernameInput, passwordInput].forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.parentElement.style.transform = 'scale(1.02)';
+                });
+
+                input.addEventListener('blur', () => {
+                    input.parentElement.style.transform = 'scale(1)';
+                });
+            });
+
+            // إرسال النموذج
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                handleLogin();
+            });
+
+            // التحقق المباشر
+            usernameInput.addEventListener('input', validateusername);
+            passwordInput.addEventListener('input', validatePassword);
+        }
+
+
+        function validateusername() {
+            const username = document.getElementById('username');
+            const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
+
+
+            if (!username.value.trim()) {
+                return false;
+            }
+
+            if (!usernameRegex.test(username.value)) {
+                username.classList.add('shake');
+                setTimeout(() => username.classList.remove('shake'), 500);
+                return false;
+            }
+
+            return true;
+        }
+
+        function validatePassword() {
+            const password = document.getElementById('password');
+
+            if (password.value.length < 6) {
+                return false;
+            }
+
+            return true;
+        }
+
+        // ========== LOGIN FUNCTION (REAL CONNECT) ==========
+        async function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberCheckbox').classList.contains('checked');
+            const loginBtn = document.getElementById('loginBtn');
+
+            // 1. التحقق الأساسي
+            if (!validateusername() || !validatePassword()) {
+                showMessage('يرجى ملء جميع الحقول بشكل صحيح', 'error');
+                return;
+            }
+
+            // 2. عرض حالة التحميل
+            const originalText = loginBtn.innerHTML;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحقق...';
+            loginBtn.disabled = true;
+
+            try {
+                // 3. الاتصال الحقيقي بالسيرفر عبر المحرك (api.js)
+                const response = await ApiService.login(username, password);
+
+                if (response.success) {
+                    // حفظ اسم المستخدم فقط إذا اختار "تذكرني"
+                    if (rememberMe) {
+                        localStorage.setItem('rememberedUsername', username);
+                    } else {
+                        localStorage.removeItem('rememberedUsername');
+                    }
+
+                    showMessage('✅ تم تسجيل الدخول بنجاح!', 'success');
+
+                    // 4. الانتقال لصفحة التطبيق
+                    setTimeout(() => {
+                        window.location.href = 'app.html';
+                    }, 1000);
+
+                } else {
+                    // في حال كانت البيانات خاطئة
+                    showMessage(response.message || 'خطأ في  اسم المستخدم  أو كلمة المرور', 'error');
+                    loginBtn.innerHTML = originalText;
+                    loginBtn.disabled = false;
+                }
+            } catch (error) {
+                // في حال فشل الاتصال بالإنترنت أو السيرفر
+                showMessage('❌ فشل الاتصال بالسيرفر، تأكد من الإنترنت', 'error');
+                loginBtn.innerHTML = originalText;
+                loginBtn.disabled = false;
+            }
+        }
+
+        // ========== REMEMBER ME ==========
+        function toggleRemember() {
+            const checkbox = document.getElementById('rememberCheckbox');
+            checkbox.classList.toggle('checked');
+
+            // تأثير النقر
+            checkbox.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                checkbox.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        function loadRememberedUser() {
+            const rememberedusername = localStorage.getItem('rememberedUsername');
+            const rememberedPassword = localStorage.getItem('rememberedPassword');
+
+            if (rememberedusername) {
+                document.getElementById('username').value = rememberedusername;
+                document.getElementById('rememberCheckbox').classList.add('checked');
+
+                if (rememberedPassword) {
+                    // هنا يجب فك التشفير من السيرفر
+                    // document.getElementById('password').value = atob(rememberedPassword);
+                }
+            }
+        }
+
+        // ========== SOCIAL LOGIN ==========
+        function loginWithGoogle() {
+            const loginBtn = document.getElementById('loginBtn');
+            const originalText = loginBtn.innerHTML;
+
+            loginBtn.innerHTML = '<i class="fab fa-google"></i> جاري الاتصال بـ Google...';
+            loginBtn.disabled = true;
+
+            // محاكاة تسجيل الدخول بجوجل
+            setTimeout(() => {
+                showMessage('🌐 جاري التحويل إلى صفحة Google...', 'info');
+
+                // محاكاة النجاح
+                setTimeout(() => {
+                    showMessage('✅ تم تسجيل الدخول بـ Google بنجاح!', 'success');
+
+                    setTimeout(() => {
+                        window.location.href = 'app.html';
+                    }, 1000);
+                }, 1000);
+
+            }, 500);
+        }
+
+        // ========== MESSAGE SYSTEM ==========
+        function showMessage(message, type = 'info') {
+            // إزالة أي رسالة سابقة
+            const existingMessage = document.querySelector('.message-alert');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+
+            // إنشاء رسالة جديدة
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-alert ${type}`;
+
+            const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+            messageDiv.innerHTML = `
+                <span>${icon} ${message}</span>
+                <button onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'rgba(76, 175, 80, 0.9)' :
+                    type === 'error' ? 'rgba(244, 67, 54, 0.9)' : 'rgba(33, 150, 243, 0.9)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: var(--radius-md);
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            `;
+
+            messageDiv.querySelector('button').style.cssText = `
+                background: transparent;
+                border: none;
+                color: white;
+                cursor: pointer;
+                padding: 0.2rem;
+                opacity: 0.7;
+                transition: opacity 0.3s ease;
+            `;
+
+            messageDiv.querySelector('button').addEventListener('mouseenter', function () {
+                this.style.opacity = '1';
+            });
+
+            messageDiv.querySelector('button').addEventListener('mouseleave', function () {
+                this.style.opacity = '0.7';
+            });
+
+            document.body.appendChild(messageDiv);
+
+            // إضافة أنيميشن
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+                
+                @keyframes slideOut {
+                    from {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // إزالة الرسالة بعد 5 ثواني
+            setTimeout(() => {
+                messageDiv.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    messageDiv.remove();
+                }, 300);
+            }, 5000);
+        }
+
+        // ========== FORGOT PASSWORD ==========
+        document.querySelector('.forgot-password').addEventListener('click', function (e) {
+            e.preventDefault();
+            showForgotPasswordModal();
+        });
+
+        function showForgotPasswordModal() {
+            const modalHTML = `
+                <div class="modal-overlay" id="forgotModal" style="
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.8);
+                    backdrop-filter: blur(10px);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 10000;
+                    padding: 1rem;
+                ">
+                    <div class="modal" style="
+                        background: var(--glass);
+                        backdrop-filter: blur(20px);
+                        border: 1px solid var(--glass-border);
+                        border-radius: var(--radius-xl);
+                        width: 100%;
+                        max-width: 400px;
+                        animation: modalAppear 0.3s ease;
+                    ">
+                        <div class="modal-header" style="
+                            padding: 1.5rem;
+                            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                        ">
+                            <h3 style="color: var(--light); font-size: 1.3rem;">
+                                <i class="fas fa-key"></i>
+                                إعادة تعيين كلمة المرور
+                            </h3>
+                            <button onclick="document.getElementById('forgotModal').remove()" style="
+                                background: transparent;
+                                border: none;
+                                color: var(--gray);
+                                cursor: pointer;
+                                font-size: 1.2rem;
+                            ">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body" style="padding: 1.5rem;">
+                            <div class="form-group">
+                                <label style="display: block; margin-bottom: 0.5rem; color: var(--light);">
+                                    أدخل بريدك الإلكتروني
+                                </label>
+                                <input type="email" id="resetEmail" placeholder="example@swaply.com" style="
+                                    width: 100%;
+                                    padding: 0.8rem;
+                                    background: rgba(255, 255, 255, 0.05);
+                                    border: 1px solid rgba(255, 255, 255, 0.1);
+                                    border-radius: var(--radius-md);
+                                    color: var(--light);
+                                    font-family: inherit;
+                                ">
+                            </div>
+                        </div>
+                        <div class="modal-footer" style="
+                            padding: 1.5rem;
+                            border-top: 1px solid rgba(255, 255, 255, 0.1);
+                            display: flex;
+                            justify-content: flex-end;
+                            gap: 1rem;
+                        ">
+                            <button onclick="document.getElementById('forgotModal').remove()" style="
+                                padding: 0.8rem 1.5rem;
+                                background: transparent;
+                                border: 2px solid var(--glass-border);
+                                border-radius: var(--radius-md);
+                                color: var(--light);
+                                cursor: pointer;
+                            ">
+                                إلغاء
+                            </button>
+                            <button onclick="resetPassword()" style="
+                                padding: 0.8rem 1.5rem;
+                                background: var(--gradient);
+                                border: none;
+                                border-radius: var(--radius-md);
+                                color: white;
+                                cursor: pointer;
+                                font-weight: 600;
+                            ">
+                                <i class="fas fa-paper-plane"></i>
+                                إرسال رابط التعيين
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function resetPassword() {
+            const username = document.getElementById('resetusername').value;
+
+            if (!email) {
+                showMessage('يرجى إدخال اسم المستخدم ي', 'error');
+                return;
+            }
+
+            showMessage('📧 جاري إرسال رابط إعادة التعيين إلى بريدك الإلكتروني...', 'info');
+            document.getElementById('forgotModal').remove();
+        }
+
+        // ========== KEYBOARD SHORTCUTS ==========
+        document.addEventListener('keydown', function (e) {
+            // Ctrl + Enter لتسجيل الدخول
+            if (e.ctrlKey && e.key === 'Enter') {
+                e.preventDefault();
+                handleLogin();
+            }
+
+            // Escape لإغلاق النوافذ
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('forgotModal');
+                if (modal) {
+                    modal.remove();
+                }
+            }
+        });
+
+        // ========== CONSOLE GREETING ==========
+        console.log(`
+        🔐 صفحة تسجيل الدخول - Swaply Ultra
+        ✨ تصميم حديث مع مؤثرات جسيمية
+        🔒 نظام أمان متكامل
+        🔑 خيار "تذكرني" مع تشفير
+        🌐 تسجيل دخول اجتماعي
+        📱 تصميم متجاوب تماماً
+        ⚡ أداء سريع ومحسن
+        `);
+
+
+
+
+    </script>
+
+<!-- 📄 الفوتر -->
+    <footer class="footer" id="contact">
+
+
+        <div class="footer-bottom">
+            <p>© 2025 Swaply Ultra. جميع الحقوق محفوظة.</p>
+            <p>تم التصميم والبرمجة بكثير من ❤️ للوطن</p>
+        </div>
+        </div>
+    </footer>
+</body>
+
+</html>

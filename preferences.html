@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التفضيلات | Swaply Ultra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #0f0c29;
+            /* لون داكن متناسق مع الصورة */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link {
+            white-space: nowrap !important;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            border: none;
+            color: white;
+        }
+
+        .badge-interest {
+            background: rgba(106, 17, 203, 0.3);
+            border: 1px solid #6a11cb;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px 0;
+            text-align: center;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Swaply Ultra</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="swap.html">تبادل</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-gradient btn-sm px-3 ms-lg-3" href="register.html">
+                            <i class="fas fa-caret-right me-2"></i> ابدأ الآن
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="mb-4">تفضيلات البحث الذكي</h2>
+
+                <div class="card p-4 mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-microchip fa-2x text-info me-3"></i>
+                        <div>
+                            <h5 class="mb-0">نظام البحث والمقترحات الذكية</h5>
+                            <small class="text-muted">نظام مخصص لعرض النتائج بناءً على اهتماماتك.</small>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="form-check form-switch mb-4">
+                        <input class="form-check-input" type="checkbox" id="smartToggle" checked>
+                        <label class="form-check-label" for="smartToggle">تفعيل المقترحات الذكية (ترتيب تلقائي
+                            للعروض)</label>
+                    </div>
+
+                    <h6>فئاتك المفضلة:</h6>
+                    <p class="text-muted small">اختر الفئات التي تريد رؤيتها أولاً في نتائج البحث.</p>
+                    <div id="interestContainer" class="mb-3">
+                        <span class="badge badge-interest p-2 m-1">إلكترونيات <i class="fas fa-times ms-1"></i></span>
+                        <span class="badge badge-interest p-2 m-1">كتب <i class="fas fa-times ms-1"></i></span>
+                        <span class="badge badge-interest p-2 m-1">أدوات منزلية <i class="fas fa-times ms-1"></i></span>
+                    </div>
+                    <div class="input-group mb-3">
+                        <select class="form-select bg-dark text-white border-secondary" id="categorySelect">
+                            <option selected>إضافة فئة اهتمام...</option>
+                            <option value="1">أثاث</option>
+                            <option value="2">ملابس</option>
+                            <option value="3">خدمات تعليمية</option>
+                        </select>
+                        <button class="btn btn-primary" type="button">إضافة</button>
+                    </div>
+                    <button class="btn btn-gradient w-100 mt-3" onclick="saveSmartPreferences()">حفظ التفضيلات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Swaply Ultra. تم التصميم والبرمجة بكل ❤️ للوطن.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function saveSmartPreferences() {
+            const isEnabled = document.getElementById('smartToggle').checked;
+            // تخزين حالة الميزة في المتصفح
+            localStorage.setItem('smart_search_enabled', isEnabled);
+            alert("تم تحديث خوارزمية البحث والمقترحات الذكية بنجاح!");
+        }
+
+
+        // دالة لتطبيق المقترحات الذكية عند عرض العروض
+        function applySmartSuggestions(products) {
+            const smartEnabled = localStorage.getItem('smart_search_enabled') === 'true';
+
+            if (!smartEnabled) return products; // إذا الميزة معطلة، رجع البيانات كما هي
+
+            // تخيل أن المستخدم اختار "كتب" كفئة مفضلة
+            const userInterest = "كتب";
+
+            return products.sort((a, b) => {
+                if (a.category === userInterest) return -1; // ارفع الكتب للأعلى
+                return 1;
+            });
+        }
+    </script>
+</body>
+
+</html>
