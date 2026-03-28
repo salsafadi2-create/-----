@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>👤 بروفايلي | Swaply Ultra</title>
-    
+
     <!-- 🔥 الروابط الأساسية -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
-    <script  type="module" src="js/api.js"></script>
-    
+    <script type="module" src="js/api.js"></script>
+
     <style>
         /* ========== RESET & BASE ========== */
         * {
@@ -337,6 +339,167 @@
             border-radius: 20px;
             font-size: 0.7rem;
             font-weight: 600;
+        }
+
+        /* navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: #0a0a20a3;
+            /* خلفية داكنة شفافة */
+            backdrop-filter: blur(10px);
+            /* تأثير الزجاج الضبابي */
+            /* top: -10%; */
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* تنسيق اللوجو */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #8788cd, #41BAE4);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        /* الروابط الوسطى */
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .nav-link:hover {
+            color: #6366f1;
+            /* تغيير اللون عند التحويم */
+        }
+
+        /* الأزرار على اليسار */
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8788cd, #41BAE4);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* التنسيق الافتراضي للشاشات الكبيرة */
+        .menu-toggle {
+            display: none;
+            /* مخفي في الكمبيوتر */
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* ========== Media Query للجوال (أقل من 992px) ========== */
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+                /* يظهر فقط في الجوال */
+            }
+
+            .nav-container {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                /* مخفي خارج الشاشة جهة اليمين */
+                width: 250px;
+                height: 100vh;
+                background: #0A0A1F;
+                /* نفس لون خلفية موقعك */
+                flex-direction: column;
+                padding: 80px 20px;
+                transition: 0.3s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+                z-index: 999;
+                gap: 2.5rem;
+            }
+
+            /* عندما نضيف كلاس active عن طريق JS تظهر القائمة */
+            .nav-container.active {
+                right: 0;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+            }
+
+            .nav-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
         }
 
         /* ========== MAIN CONTENT ========== */
@@ -814,11 +977,11 @@
             border-radius: 50%;
         }
 
-        input:checked + .toggle-slider {
+        input:checked+.toggle-slider {
             background: var(--gradient);
         }
 
-        input:checked + .toggle-slider:before {
+        input:checked+.toggle-slider:before {
             transform: translateX(30px);
         }
 
@@ -905,6 +1068,7 @@
                 opacity: 0;
                 transform: scale(0.8);
             }
+
             to {
                 opacity: 1;
                 transform: scale(1);
@@ -936,7 +1100,7 @@
             .profile-container {
                 grid-template-columns: 1fr;
             }
-            
+
             .sidebar {
                 position: static;
             }
@@ -946,13 +1110,13 @@
             .profile-container {
                 padding: 1rem;
             }
-            
+
             .dashboard-grid,
             .items-grid,
             .achievements-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .swap-details {
                 flex-direction: column;
             }
@@ -962,12 +1126,12 @@
             .profile-card {
                 padding: 1.5rem;
             }
-            
+
             .avatar-container {
                 width: 120px;
                 height: 120px;
             }
-            
+
             .content-header {
                 flex-direction: column;
                 gap: 1rem;
@@ -985,6 +1149,7 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -996,9 +1161,12 @@
         }
 
         @keyframes pulse {
-            0%, 100% {
+
+            0%,
+            100% {
                 box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.4);
             }
+
             50% {
                 box-shadow: 0 0 0 10px rgba(108, 99, 255, 0);
             }
@@ -1007,8 +1175,8 @@
         /* ========== UTILITY CLASSES ========== */
         .text-gradient {
             background: var(--gradient);
-            
-            
+
+
             -webkit-text-fill-color: transparent;
         }
 
@@ -1025,9 +1193,82 @@
         .visible {
             display: block !important;
         }
+
+        /* ========== FOOTER ========== */
+        /* .footer {
+            background: var(--darker);
+            padding: 80px 5% 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        } */
+
+        /* اجعل الجسم يملأ الشاشة بالكامل */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* اجعل الحاوية الرئيسية تأخذ كل المساحة المتاحة وتدفع الفوتر للأسفل */
+        main,
+        .container,
+        .login-page-wrapper {
+            flex: 1 0 auto;
+        }
+
+        /* تنسيق الفوتر */
+        footer.footer {
+            margin-top: 40px;
+            background: #050510;
+            padding: 80px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            /* تأكد من إزالة أي position: absolute قديم إذا كان موجوداً */
+            position: relative;
+        }
+
+        .footer p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
     </style>
 </head>
+
 <body>
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-exchange-alt"></i>
+            </div>
+            <span class="logo-text">Swaply Ultra</span>
+        </a>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="nav-container" id="nav-container">
+            <div class="nav-links">
+                <a href="#home" class="nav-link">الرئيسية</a>
+                <a href="#features" class="nav-link">المميزات</a>
+                <a href="#how-it-works" class="nav-link">كيف يعمل</a>
+                <a href="#testimonials" class="nav-link">آراء العملاء</a>
+                <a href="login.html" class="nav-link">تسجيل الدخول</a>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="window.location.href='register.html'">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='app.html'">
+                    <i class="fas fa-play"></i> ابدأ الآن
+                </button>
+            </div>
+        </div>
+    </nav>
     <!-- 🎪 حاوية البروفايل -->
     <div class="profile-container">
         <!-- 📱 الشريط الجانبي -->
@@ -1035,19 +1276,18 @@
             <!-- 🎴 بطاقة البروفايل -->
             <div class="profile-card">
                 <div class="avatar-container">
-                    <img src="https://randomuser.me/api/portraits/men/32.jpg" 
-                         alt="صورة البروفايل" 
-                         class="profile-avatar">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="صورة البروفايل"
+                        class="profile-avatar">
                     <div class="avatar-overlay" onclick="openAvatarModal()">
                         <i class="fas fa-camera fa-2x"></i>
                     </div>
                     <div class="online-status pulse"></div>
                 </div>
-                
+
                 <div class="profile-info">
                     <h2>أحمد محمد</h2>
                     <p class="profile-username">@ahmed_mohammed</p>
-                    
+
                     <div class="profile-badges">
                         <span class="badge badge-premium">
                             <i class="fas fa-crown"></i>
@@ -1062,7 +1302,7 @@
                             متبادل متميز
                         </span>
                     </div>
-                    
+
                     <div class="profile-stats">
                         <div class="stat-mini">
                             <div class="stat-mini-number">42</div>
@@ -1073,7 +1313,7 @@
                             <div class="stat-mini-label">تقييم</div>
                         </div>
                     </div>
-                    
+
                     <div class="profile-actions">
                         <button class="btn-profile btn-profile-primary" onclick="editProfile()">
                             <i class="fas fa-edit"></i>
@@ -1086,14 +1326,14 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- 🧭 قائمة التنقل -->
             <nav class="profile-nav">
                 <div class="nav-header">
                     <i class="fas fa-bars"></i>
                     <span>القائمة</span>
                 </div>
-                
+
                 <ul class="nav-menu">
                     <li class="nav-item">
                         <a href="#dashboard" class="nav-link active" onclick="showSection('dashboard')">
@@ -1142,7 +1382,7 @@
                 </ul>
             </nav>
         </aside>
-        
+
         <!-- 🎪 المحتوى الرئيسي -->
         <main class="main-content">
             <!-- 📊 قسم لوحة التحكم -->
@@ -1153,7 +1393,7 @@
                         <span id="currentDate"></span>
                     </div>
                 </div>
-                
+
                 <!-- 📈 بطاقات الإحصائيات -->
                 <div class="dashboard-grid">
                     <div class="dashboard-card">
@@ -1176,7 +1416,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="dashboard-card">
                         <div class="card-header">
                             <h3 class="card-title">
@@ -1195,7 +1435,7 @@
                             <i class="fas fa-star-half-alt"></i>
                         </div>
                     </div>
-                    
+
                     <div class="dashboard-card">
                         <div class="card-header">
                             <h3 class="card-title">
@@ -1216,7 +1456,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="dashboard-card">
                         <div class="card-header">
                             <h3 class="card-title">
@@ -1238,14 +1478,14 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- 📝 النشاط الأخير -->
                 <div class="activity-feed">
                     <h3 class="content-title" style="margin-bottom: 1.5rem;">
                         <i class="fas fa-history"></i>
                         النشاط الأخير
                     </h3>
-                    
+
                     <ul class="activity-list">
                         <li class="activity-item">
                             <div class="activity-icon success">
@@ -1259,7 +1499,7 @@
                                 <span class="activity-time">منذ ساعتين</span>
                             </div>
                         </li>
-                        
+
                         <li class="activity-item">
                             <div class="activity-icon info">
                                 <i class="fas fa-plus-circle"></i>
@@ -1272,7 +1512,7 @@
                                 <span class="activity-time">منذ يوم واحد</span>
                             </div>
                         </li>
-                        
+
                         <li class="activity-item">
                             <div class="activity-icon warning">
                                 <i class="fas fa-clock"></i>
@@ -1288,7 +1528,7 @@
                     </ul>
                 </div>
             </section>
-            
+
             <!-- 📦 قسم أغراضي -->
             <section id="items" class="content-section hidden">
                 <div class="content-header">
@@ -1298,13 +1538,12 @@
                         إضافة غرض جديد
                     </button>
                 </div>
-                
+
                 <div class="items-grid">
                     <!-- عنصر 1 -->
                     <div class="item-card">
-                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" 
-                             alt="كاميرا" 
-                             class="item-image">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="كاميرا"
+                            class="item-image">
                         <span class="item-badge badge-available">متوفر</span>
                         <div class="item-content">
                             <h3 class="item-title">كاميرا DSLR متقدمة</h3>
@@ -1318,12 +1557,11 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- عنصر 2 -->
                     <div class="item-card">
-                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" 
-                             alt="سماعات" 
-                             class="item-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="سماعات"
+                            class="item-image">
                         <span class="item-badge badge-pending">قيد التفاوض</span>
                         <div class="item-content">
                             <h3 class="item-title">سماعات لاسلكية فاخرة</h3>
@@ -1336,11 +1574,11 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- إضافة المزيد من العناصر -->
                 </div>
             </section>
-            
+
             <!-- 🔄 قسم التبادلات -->
             <section id="swaps" class="content-section hidden">
                 <div class="content-header">
@@ -1351,7 +1589,7 @@
                         <button class="btn btn-secondary">مكتملة</button>
                     </div>
                 </div>
-                
+
                 <div class="swaps-container">
                     <div class="swap-timeline">
                         <!-- تبادل 1 -->
@@ -1380,7 +1618,7 @@
                                 <button class="btn-item btn-item-secondary">رفض</button>
                             </div>
                         </div>
-                        
+
                         <!-- تبادل 2 -->
                         <div class="swap-item">
                             <div class="swap-dot"></div>
@@ -1407,7 +1645,7 @@
                     </div>
                 </div>
             </section>
-            
+
             <!-- ⭐ قسم الإنجازات -->
             <section id="achievements" class="content-section hidden">
                 <div class="content-header">
@@ -1416,7 +1654,7 @@
                         <span>12/25 إنجاز مكتمل</span>
                     </div>
                 </div>
-                
+
                 <div class="achievements-grid">
                     <!-- إنجاز 1 -->
                     <div class="achievement-card">
@@ -1426,7 +1664,7 @@
                         <h4 class="achievement-title">المبتدئ</h4>
                         <p class="achievement-desc">أول تبادل ناجح</p>
                     </div>
-                    
+
                     <!-- إنجاز 2 -->
                     <div class="achievement-card">
                         <div class="achievement-icon">
@@ -1435,7 +1673,7 @@
                         <h4 class="achievement-title">سريع الاستجابة</h4>
                         <p class="achievement-desc">رد في أقل من ساعة</p>
                     </div>
-                    
+
                     <!-- إنجاز 3 -->
                     <div class="achievement-card locked">
                         <div class="achievement-icon">
@@ -1444,17 +1682,17 @@
                         <h4 class="achievement-title">الملك</h4>
                         <p class="achievement-desc">50 تبادل ناجح</p>
                     </div>
-                    
+
                     <!-- المزيد من الإنجازات -->
                 </div>
             </section>
-            
+
             <!-- ⚙️ قسم الإعدادات -->
             <section id="settings" class="content-section hidden">
                 <div class="content-header">
                     <h2 class="content-title">الإعدادات</h2>
                 </div>
-                
+
                 <div class="settings-grid">
                     <!-- إعدادات الحساب -->
                     <div class="settings-card">
@@ -1462,7 +1700,7 @@
                             <i class="fas fa-user-cog"></i>
                             إعدادات الحساب
                         </h3>
-                        
+
                         <div class="setting-item">
                             <div class="setting-info">
                                 <h4>الإشعارات</h4>
@@ -1473,7 +1711,7 @@
                                 <span class="toggle-slider"></span>
                             </label>
                         </div>
-                        
+
                         <div class="setting-item">
                             <div class="setting-info">
                                 <h4>الخصوصية</h4>
@@ -1484,7 +1722,7 @@
                                 <span class="toggle-slider"></span>
                             </label>
                         </div>
-                        
+
                         <div class="setting-item">
                             <div class="setting-info">
                                 <h4>الوضع الليلي</h4>
@@ -1496,14 +1734,14 @@
                             </label>
                         </div>
                     </div>
-                    
+
                     <!-- إعدادات الأمان -->
                     <div class="settings-card">
                         <h3 class="card-title" style="margin-bottom: 1.5rem;">
                             <i class="fas fa-shield-alt"></i>
                             الأمان
                         </h3>
-                        
+
                         <div class="setting-item">
                             <div class="setting-info">
                                 <h4>المصادقة الثنائية</h4>
@@ -1514,7 +1752,7 @@
                                 <span class="toggle-slider"></span>
                             </label>
                         </div>
-                        
+
                         <div class="setting-item">
                             <div class="setting-info">
                                 <h4>تسجيل الدخول الحيوي</h4>
@@ -1555,19 +1793,29 @@
             </div>
         </div>
     </div>
+    <footer class="footer" id="contact">
+        <div class="container">
+
+
+            <div class="footer-bottom">
+                <p>© <span id="current-year">2026</span> Swaply Ultra. جميع الحقوق محفوظة.</p>
+                <p>تم التصميم والبرمجة بكثير من ❤️ للوطن</p>
+            </div>
+        </div>
+    </footer>
 
     <!-- 📁 JavaScript -->
     <script>
         // ========== INITIALIZATION ==========
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             // تحديث التاريخ الحالي
             updateDate();
-            
+
             // تهيئة المكونات
             setupSections();
             setupInteractions();
             setupStats();
-            
+
             console.log('🚀 بروفايل Swaply Ultra - جاهز للاستخدام!');
         });
 
@@ -1582,24 +1830,24 @@
             document.querySelectorAll('.content-section').forEach(section => {
                 section.classList.add('hidden');
             });
-            
+
             // إظهار القسم المطلوب
             const targetSection = document.getElementById(sectionId);
             if (targetSection) {
                 targetSection.classList.remove('hidden');
                 targetSection.classList.add('animate-fade-in');
             }
-            
+
             // تحديث القائمة النشطة
             document.querySelectorAll('.nav-link').forEach(link => {
                 link.classList.remove('active');
             });
-            
+
             const activeLink = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
             if (activeLink) {
                 activeLink.classList.add('active');
             }
-            
+
             // إضافة تأثير النقر
             if (targetSection) {
                 targetSection.style.animation = 'none';
@@ -1612,15 +1860,15 @@
         // ========== DATE & TIME ==========
         function updateDate() {
             const now = new Date();
-            const options = { 
-                weekday: 'long', 
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric' 
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
             };
             const dateString = now.toLocaleDateString('ar-EG', options);
             document.getElementById('currentDate').textContent = dateString;
-            
+
             // تحديث التاريخ كل دقيقة
             setTimeout(updateDate, 60000);
         }
@@ -1632,62 +1880,62 @@
                 btn.addEventListener('mouseenter', () => {
                     btn.style.transform = 'translateY(-2px)';
                 });
-                
+
                 btn.addEventListener('mouseleave', () => {
                     btn.style.transform = 'translateY(0)';
                 });
-                
+
                 btn.addEventListener('mousedown', () => {
                     btn.style.transform = 'scale(0.95)';
                 });
-                
+
                 btn.addEventListener('mouseup', () => {
                     btn.style.transform = 'scale(1)';
                 });
             });
-            
+
             // تأثيرات الكروت
             document.querySelectorAll('.dashboard-card, .item-card, .achievement-card').forEach(card => {
                 card.addEventListener('mouseenter', () => {
                     card.style.transform = 'translateY(-5px)';
                 });
-                
+
                 card.addEventListener('mouseleave', () => {
                     card.style.transform = 'translateY(0)';
                 });
             });
-            
+
             // نظام السحب والإفلات لتحميل الصور
             const dropArea = document.getElementById('dropArea');
             const avatarInput = document.getElementById('avatarInput');
-            
+
             if (dropArea && avatarInput) {
                 dropArea.addEventListener('click', () => {
                     avatarInput.click();
                 });
-                
+
                 dropArea.addEventListener('dragover', (e) => {
                     e.preventDefault();
                     dropArea.style.borderColor = 'var(--primary)';
                     dropArea.style.background = 'rgba(108, 99, 255, 0.1)';
                 });
-                
+
                 dropArea.addEventListener('dragleave', () => {
                     dropArea.style.borderColor = '';
                     dropArea.style.background = '';
                 });
-                
+
                 dropArea.addEventListener('drop', (e) => {
                     e.preventDefault();
                     dropArea.style.borderColor = '';
                     dropArea.style.background = '';
-                    
+
                     const file = e.dataTransfer.files[0];
                     if (file && file.type.startsWith('image/')) {
                         handleAvatarUpload(file);
                     }
                 });
-                
+
                 avatarInput.addEventListener('change', (e) => {
                     const file = e.target.files[0];
                     if (file) {
@@ -1695,10 +1943,10 @@
                     }
                 });
             }
-            
+
             // نظام التبديل
             document.querySelectorAll('.toggle-switch input').forEach(toggle => {
-                toggle.addEventListener('change', function() {
+                toggle.addEventListener('change', function () {
                     const label = this.parentElement;
                     if (this.checked) {
                         label.style.animation = 'none';
@@ -1721,10 +1969,10 @@
 
         function handleAvatarUpload(file) {
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 const avatar = document.querySelector('.profile-avatar');
                 avatar.src = e.target.result;
-                
+
                 // إضافة تأثير التغيير
                 avatar.style.animation = 'none';
                 setTimeout(() => {
@@ -1771,7 +2019,7 @@
         // ========== STATS ANIMATION ==========
         function setupStats() {
             const statNumbers = document.querySelectorAll('.stat-mini-number, .card-value');
-            
+
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -1783,7 +2031,7 @@
                     }
                 });
             }, { threshold: 0.5 });
-            
+
             statNumbers.forEach(number => observer.observe(number));
         }
 
@@ -1793,7 +2041,7 @@
             const increment = target / 50;
             const duration = 1500;
             const stepTime = duration / 50;
-            
+
             const timer = setInterval(() => {
                 current += increment;
                 if (current >= target) {
@@ -1808,7 +2056,7 @@
         document.querySelectorAll('.progress-fill').forEach(progress => {
             const width = progress.style.width;
             progress.style.width = '0%';
-            
+
             setTimeout(() => {
                 progress.style.width = width;
                 progress.style.transition = 'width 1.5s ease';
@@ -1824,7 +2072,7 @@
                     icon.style.transition = 'transform 0.3s ease';
                 }
             });
-            
+
             card.addEventListener('mouseleave', () => {
                 const icon = card.querySelector('.achievement-icon');
                 icon.style.transform = 'scale(1) rotate(0deg)';
@@ -1859,10 +2107,10 @@
             cursor: pointer;
             box-shadow: var(--shadow);
         `;
-        
+
         document.body.appendChild(mobileMenuBtn);
         mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-        
+
         // التحقق من حجم الشاشة
         function checkScreenSize() {
             if (window.innerWidth <= 768) {
@@ -1873,10 +2121,10 @@
                 document.querySelector('.sidebar').classList.remove('mobile-hidden', 'mobile-visible');
             }
         }
-        
+
         checkScreenSize();
         window.addEventListener('resize', checkScreenSize);
-        
+
         // إضافة أنماط الموبايل
         const mobileStyles = document.createElement('style');
         mobileStyles.textContent = `
@@ -1915,8 +2163,20 @@
         📱 تصميم متجاوب مع جميع الشاشات
         `);
 
-       
+        //    الريسبونسف منيو
+        const menuToggle = document.getElementById('mobile-menu');
+        const navContainer = document.getElementById('nav-container');
+
+        menuToggle.addEventListener('click', () => {
+            navContainer.classList.toggle('active');
+
+            // تغيير شكل الأيقونة من (Bars) إلى (X) عند الفتح
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
     </script>
-    
+
 </body>
+
 </html>

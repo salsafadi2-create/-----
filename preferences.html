@@ -17,16 +17,205 @@
             min-height: 100vh;
         }
 
+        /* ========== SWAP BACKGROUND ========== */
+        .swap-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .swap-particle {
+            position: absolute;
+            background: var(--gradient);
+            border-radius: 50%;
+            filter: blur(20px);
+            opacity: 0.1;
+            animation: swapFloat 15s infinite linear;
+        }
+
+        /* تنسيق شريط التنقل الرئيسي */
         .navbar {
-            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(15, 23, 42, 0.9);
+            /* خلفية داكنة شفافة */
             backdrop-filter: blur(10px);
+            /* تأثير الزجاج الضبابي */
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* تنسيق اللوجو */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #8788cd, #41BAE4);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        /* الروابط الوسطى */
+        .nav-links {
+            display: flex;
+            gap: 2rem;
         }
 
         .nav-link {
-            white-space: nowrap !important;
-            display: inline-flex;
-            align-items: center;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
         }
+
+        .nav-link:hover {
+            color: #6366f1;
+            /* تغيير اللون عند التحويم */
+        }
+
+        /* الأزرار على اليسار */
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8788cd, #41BAE4);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* التنسيق الافتراضي للشاشات الكبيرة */
+        .menu-toggle {
+            display: none;
+            /* مخفي في الكمبيوتر */
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* ========== Media Query للجوال (أقل من 992px) ========== */
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+                /* يظهر فقط في الجوال */
+            }
+
+            .nav-container {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                /* مخفي خارج الشاشة جهة اليمين */
+                width: 250px;
+                height: 100vh;
+                background: #0A0A1F;
+                /* نفس لون خلفية موقعك */
+                flex-direction: column;
+                padding: 80px 20px;
+                transition: 0.3s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+                z-index: 999;
+                gap: 2.5rem;
+            }
+
+            /* عندما نضيف كلاس active عن طريق JS تظهر القائمة */
+            .nav-container.active {
+                right: 0;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+            }
+
+            .nav-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .container {
+            flex: 1 0 auto;
+            padding-top: 110px;
+            color: #fff;
+
+        }
+
+
+        /* responsive - للجوال */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                /* إخفاء الروابط في الشاشات الصغيرة - يمكن إضافة قائمة منسدلة لاحقاً */
+            }
+        }
+
 
         .card {
             background: rgba(255, 255, 255, 0.05);
@@ -39,6 +228,7 @@
             background: linear-gradient(45deg, #6a11cb, #2575fc);
             border: none;
             color: white;
+
         }
 
         .badge-interest {
@@ -47,37 +237,91 @@
             cursor: pointer;
         }
 
-        footer {
-            margin-top: auto;
-            padding: 20px 0;
+        /* ========== FOOTER ========== */
+        /* .footer {
+            background: var(--darker);
+            padding: 80px 5% 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        } */
+
+        /* اجعل الجسم يملأ الشاشة بالكامل */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #0A0A1A;
+        }
+
+        /* اجعل الحاوية الرئيسية تأخذ كل المساحة المتاحة وتدفع الفوتر للأسفل */
+        main,
+        .container,
+        .login-page-wrapper {
+            flex: 1 0 auto;
+
+        }
+
+
+        /* تنسيق الفوتر */
+        footer.footer {
+            margin-top: 10px;
+            background: #050510;
+            padding: 80px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+            width: 100%;
             text-align: center;
-            opacity: 0.7;
+            padding: 20px 0;
+            /* تأكد من إزالة أي position: absolute قديم إذا كان موجوداً */
+            position: relative;
+        }
+
+        .footer p {
+            color: var(--gray);
+            font-size: 0.9rem;
         }
     </style>
 </head>
 
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">Swaply Ultra</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
-                    <li class="nav-item"><a class="nav-link" href="swap.html">تبادل</a></li>
-                    <li class="nav-item">
-                        <a class="nav-link btn btn-gradient btn-sm px-3 ms-lg-3" href="register.html">
-                            <i class="fas fa-caret-right me-2"></i> ابدأ الآن
-                        </a>
-                    </li>
-                </ul>
+    <!-- 🌌 خلفية التبادل -->
+    <div class="swap-bg" id="swapBackground"></div>
+
+
+    <!-- 🎯 الشريط العلوي -->
+
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-exchange-alt"></i>
+            </div>
+            <span class="logo-text">Swaply Ultra</span>
+        </a>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="nav-container" id="nav-container">
+            <div class="nav-links">
+                <a href="#home" class="nav-link">الرئيسية</a>
+                <a href="#features" class="nav-link">المميزات</a>
+                <a href="#how-it-works" class="nav-link">كيف يعمل</a>
+                <a href="#testimonials" class="nav-link">آراء العملاء</a>
+                <a href="login.html" class="nav-link">تسجيل الدخول</a>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="window.location.href='register.html'">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='app.html'">
+                    <i class="fas fa-play"></i> ابدأ الآن
+                </button>
             </div>
         </div>
     </nav>
-
     <div class="container">
         <div class="row">
             <div class="col-lg-8 mx-auto">
@@ -120,8 +364,15 @@
         </div>
     </div>
 
-    <footer>
-        <p>© 2025 Swaply Ultra. تم التصميم والبرمجة بكل ❤️ للوطن.</p>
+    <footer class="footer" id="contact">
+        <div class="container">
+
+
+            <div class="footer-bottom">
+                <p>© <span id="current-year">2026</span> Swaply Ultra. جميع الحقوق محفوظة.</p>
+                <p>تم التصميم والبرمجة بكثير من ❤️ للوطن</p>
+            </div>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -148,6 +399,19 @@
                 return 1;
             });
         }
+
+        // الريسبونسف منيو
+        const menuToggle = document.getElementById('mobile-menu');
+        const navContainer = document.getElementById('nav-container');
+
+        menuToggle.addEventListener('click', () => {
+            navContainer.classList.toggle('active');
+
+            // تغيير شكل الأيقونة من (Bars) إلى (X) عند الفتح
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
     </script>
 </body>
 

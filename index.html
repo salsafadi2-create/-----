@@ -7,11 +7,11 @@
     <title>🚀 Swaply Ultra - منصة التبادل الذكية</title>
 
     <!-- 🔥 الروابط الأساسية -->
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/tajawal.css">
+    <link rel="stylesheet" href="css/swiper-bundle.min.css">
+    <script src="js/swiper-bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
-    <script type="module" src="js/api.js"></script>
 
     <style>
         /* ========== RESET & BASE ========== */
@@ -241,6 +241,67 @@
             border-color: var(--accent);
             color: var(--accent);
             transform: translateY(-3px);
+        }
+
+        /* التنسيق الافتراضي للشاشات الكبيرة */
+        .menu-toggle {
+            display: none;
+            /* مخفي في الكمبيوتر */
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* ========== Media Query للجوال (أقل من 992px) ========== */
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+                /* يظهر فقط في الجوال */
+            }
+
+            .nav-container {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                /* مخفي خارج الشاشة جهة اليمين */
+                width: 250px;
+                height: 100vh;
+                background: #0A0A1F;
+                /* نفس لون خلفية موقعك */
+                flex-direction: column;
+                padding: 80px 20px;
+                transition: 0.3s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+                z-index: 999;
+                gap: 2.5rem;
+            }
+
+            /* عندما نضيف كلاس active عن طريق JS تظهر القائمة */
+            .nav-container.active {
+                right: 0;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+            }
+
+            .nav-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
         }
 
         /* ========== HERO SECTION ========== */
@@ -887,106 +948,121 @@
 
         /* ========== RESPONSIVE ========== */
         /* ميديا كويري مخصصة للجوال (أقل من 992px) */
-@media (max-width: 991.98px) {
+        @media (max-width: 991.98px) {
 
-    /* 1. الهيدر والهمبرجر */
-    .navbar-collapse {
-        background: #0f0c29; /* لون متناسق مع تصميمك */
-        padding: 20px;
-        text-align: center;
-        border-radius: 0 0 15px 15px;
-    }
+            /* 1. الهيدر والهمبرجر */
+            .navbar-collapse {
+                background: #0f0c29;
+                /* لون متناسق مع تصميمك */
+                padding: 20px;
+                text-align: center;
+                border-radius: 0 0 15px 15px;
+            }
 
-    /* إدخال أزرار "ابدأ الآن" و "إنشاء حساب" داخل القائمة */
-    .navbar-nav {
-        gap: 15px; /* مسافة بين الروابط */
-    }
+            /* إدخال أزرار "ابدأ الآن" و "إنشاء حساب" داخل القائمة */
+            .navbar-nav {
+                gap: 15px;
+                /* مسافة بين الروابط */
+            }
 
-    .navbar-nav .btn {
-        width: 100%; /* الأزرار تأخذ العرض كامل داخل القائمة */
-        margin: 5px 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+            .navbar-nav .btn {
+                width: 100%;
+                /* الأزرار تأخذ العرض كامل داخل القائمة */
+                margin: 5px 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
 
-    /* 2. قسم الهيرو (Hero Section) */
-    .hero-section {
-        flex-direction: column; /* ترتيب عمودي */
-        text-align: center;
-        padding: 40px 15px;
-    }
+            /* 2. قسم الهيرو (Hero Section) */
+            .hero-section {
+                flex-direction: column;
+                /* ترتيب عمودي */
+                text-align: center;
+                padding: 40px 15px;
+            }
 
-    .hero-content {
-        width: 100% !important;
-        order: 1; /* النص أولاً */
-    }
+            .hero-content {
+                width: 100% !important;
+                order: 1;
+                /* النص أولاً */
+            }
 
-    .hero-title {
-        font-size: 1.8rem !important; /* تصغير العنوان */
-        line-height: 1.3;
-    }
+            .hero-title {
+                font-size: 1.8rem !important;
+                /* تصغير العنوان */
+                line-height: 1.3;
+            }
 
-    /* الصور المتحركة تأتي تحت الفقرة */
-    .hero-image-container {
-        width: 100% !important;
-        order: 2; /* الصور ثانياً */
-        margin-top: 30px;
-    }
+            /* الصور المتحركة تأتي تحت الفقرة */
+            .hero-image-container {
+                width: 100% !important;
+                order: 2;
+                /* الصور ثانياً */
+                margin-top: 30px;
+            }
 
-    /* 3. ترتيب الأزرار (ابدأ مجاناً + أيقونة الفيديو) */
-    .hero-buttons {
-        order: 3; /* الأزرار ثالثاً */
-        display: flex;
-        flex-direction: row; /* بجانب بعضهم */
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        margin-top: 25px;
-        width: 100%;
-    }
+            /* 3. ترتيب الأزرار (ابدأ مجاناً + أيقونة الفيديو) */
+            .hero-buttons {
+                order: 3;
+                /* الأزرار ثالثاً */
+                display: flex;
+                flex-direction: row;
+                /* بجانب بعضهم */
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                margin-top: 25px;
+                width: 100%;
+            }
 
-    .btn-start-now {
-        flex: 2; /* زر ابدأ يأخذ مساحة أكبر */
-        padding: 12px;
-    }
+            .btn-start-now {
+                flex: 2;
+                /* زر ابدأ يأخذ مساحة أكبر */
+                padding: 12px;
+            }
 
-    /* تحويل زر شاهد العرض لأيقونة فيديو */
-    .btn-watch-video {
-        flex: 0.5;
-        padding: 12px;
-        border-radius: 50%; /* شكل دائري */
-        width: 50px;
-        height: 50px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    
-    .btn-watch-video span {
-        display: none; /* إخفاء كلمة "شاهد العرض" */
-    }
+            /* تحويل زر شاهد العرض لأيقونة فيديو */
+            .btn-watch-video {
+                flex: 0.5;
+                padding: 12px;
+                border-radius: 50%;
+                /* شكل دائري */
+                width: 50px;
+                height: 50px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
 
-    .btn-watch-video::before {
-        content: "\f04b"; /* أيقونة Play من FontAwesome */
-        font-family: "Font Awesome 5 Free";
-        font-weight: 900;
-        font-size: 1.2rem;
-    }
+            .btn-watch-video span {
+                display: none;
+                /* إخفاء كلمة "شاهد العرض" */
+            }
 
-    /* 4. تقييمات المستخدمين */
-    .testimonial-card {
-        transform: scale(0.9); /* تصغير الحجم */
-        margin: 10px auto;
-        width: 95% !important;
-    }
+            .btn-watch-video::before {
+                content: "\f04b";
+                /* أيقونة Play من FontAwesome */
+                font-family: "Font Awesome 5 Free";
+                font-weight: 900;
+                font-size: 1.2rem;
+            }
 
-    /* 5. منع السكرول العرضي الفظيع */
-    html, body {
-        overflow-x: hidden;
-        width: 100%;
-    }
-}
+            /* 4. تقييمات المستخدمين */
+            .testimonial-card {
+                transform: scale(0.9);
+                /* تصغير الحجم */
+                margin: 10px auto;
+                width: 95% !important;
+            }
+
+            /* 5. منع السكرول العرضي الفظيع */
+            html,
+            body {
+                overflow-x: hidden;
+                width: 100%;
+            }
+        }
 
         /* ========== UTILITY CLASSES ========== */
         .text-gradient {
@@ -1071,23 +1147,27 @@
             <span class="logo-text">Swaply Ultra</span>
         </a>
 
-        <div class="nav-links">
-            <a href="#home" class="nav-link">الرئيسية</a>
-            <a href="#features" class="nav-link">المميزات</a>
-            <a href="#how-it-works" class="nav-link">كيف يعمل</a>
-            <a href="#testimonials" class="nav-link">آراء العملاء</a>
-            <a href="login.html" class="nav-link">تسجيل الدخول</a>
-
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
         </div>
 
-        <div class="nav-buttons">
-            <button class="btn btn-secondary" onclick="window.location.href='register.html'">
-                <i class="fas fa-user-plus"></i>
-                إنشاء حساب
-            </button>
-            <button class="btn btn-primary" onclick="window.location.href='app.html'">
-                <i class="fas fa-play"></i> ابدأ الآن
-            </button>
+        <div class="nav-container" id="nav-container">
+            <div class="nav-links">
+                <a href="#home" class="nav-link">الرئيسية</a>
+                <a href="#features" class="nav-link">المميزات</a>
+                <a href="#how-it-works" class="nav-link">كيف يعمل</a>
+                <a href="#testimonials" class="nav-link">آراء العملاء</a>
+                <a href="login.html" class="nav-link">تسجيل الدخول</a>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="window.location.href='register.html'">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='app.html'">
+                    <i class="fas fa-play"></i> ابدأ الآن
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -1114,7 +1194,7 @@
                 </p>
 
                 <div class="cta-buttons">
-                    <button class="btn btn-primary" onclick="window.location.href='signup.html'">
+                    <button class="btn btn-primary" onclick="window.location.href='register.html'">
                         <i class="fas fa-play"></i>
                         ابدأ مجاناً
                     </button>
@@ -1343,7 +1423,7 @@
                 غير المستخدمة إلى فرص قيمة
             </p>
             <div class="cta-buttons animate-on-scroll">
-                <button class="btn btn-cta" onclick="window.location.href='signup.html'">
+                <button class="btn btn-cta" onclick="window.location.href='register.html'">
                     <i class="fas fa-rocket"></i>
                     ابدأ مجاناً الآن
                 </button>
@@ -1669,7 +1749,18 @@
             }
         });
 
+        //  الريسبونسف منيو
+        const menuToggle = document.getElementById('mobile-menu');
+        const navContainer = document.getElementById('nav-container');
 
+        menuToggle.addEventListener('click', () => {
+            navContainer.classList.toggle('active');
+
+            // تغيير شكل الأيقونة من (Bars) إلى (X) عند الفتح
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
     </script>
 
 </body>
